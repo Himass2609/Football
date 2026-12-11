@@ -1,0 +1,37 @@
+@startuml UC_GioHang
+!pragma layout smetana
+title Hình 4.7 – Use Case quản lý giỏ hàng (UC10)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Khách hàng" as C
+rectangle "UC10 Quản lý giỏ hàng" {
+  usecase "Xem giỏ hàng" as G1
+  usecase "Thêm sản phẩm vào giỏ" as G2
+  usecase "Chọn size và màu" as G2a
+  usecase "Cập nhật số lượng" as G3
+  usecase "Xóa sản phẩm khỏi giỏ" as G4
+  usecase "Kiểm tra tồn kho" as TK
+}
+C --> G1
+C --> G2
+C --> G3
+C --> G4
+G2 ..> G2a : <<include>>
+G2 ..> TK : <<include>>
+G3 ..> TK : <<include>>
+@enduml

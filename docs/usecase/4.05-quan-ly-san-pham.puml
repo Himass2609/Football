@@ -1,0 +1,50 @@
+@startuml UC_QuanLySanPham
+!pragma layout smetana
+title Hình 4.5 – Use Case quản lý sản phẩm và tồn kho (UC08)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Quản trị viên" as A
+rectangle "UC08 Quản lý sản phẩm và tồn kho" {
+  usecase "Xem, tìm kiếm, lọc sản phẩm" as P1
+  usecase "Thêm sản phẩm (bản nháp)" as P2
+  usecase "Sửa thông tin sản phẩm" as P3
+  usecase "Mở bán / ngừng bán sản phẩm" as P4
+  usecase "Xóa sản phẩm (xóa mềm)" as P5
+  usecase "Quản lý biến thể (Size × Màu)" as V
+  usecase "Tạo biến thể hàng loạt" as V1
+  usecase "Sửa giá / bật tắt biến thể" as V2
+  usecase "Quản lý hình ảnh sản phẩm" as I
+  usecase "Quản lý tồn kho" as K
+  usecase "Nhập kho / điều chỉnh tồn kho" as K1
+  usecase "Xem lịch sử tồn kho" as K2
+  usecase "Kiểm tra có biến thể đang bán" as CK
+}
+A --> P1
+A --> P2
+A --> P3
+A --> P4
+A --> P5
+A --> V
+A --> I
+A --> K
+V1 .> V : <<extend>>
+V2 .> V : <<extend>>
+K1 .> K : <<extend>>
+K2 .> K : <<extend>>
+P4 ..> CK : <<include>>
+@enduml

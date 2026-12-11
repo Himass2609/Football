@@ -1,0 +1,55 @@
+@startuml UC_TaiKhoanNguoiDung
+!pragma layout smetana
+title Hình 4.2 – Use Case tài khoản người dùng (UC01–UC04)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Khách vãng lai" as G
+actor "Khách hàng" as C
+C -up-|> G
+
+rectangle "Tài khoản người dùng" {
+  usecase "UC01 Đăng ký tài khoản" as UC01
+  usecase "UC02 Đăng nhập" as UC02
+  usecase "Quên mật khẩu" as QMK
+  usecase "Gửi mã OTP qua email" as OTP1
+  usecase "Xác thực mã OTP" as OTP2
+  usecase "Đặt mật khẩu mới" as OTP3
+  usecase "UC03 Đăng xuất" as UC03
+  usecase "UC04 Quản lý thông tin tài khoản" as UC04
+  usecase "Cập nhật hồ sơ cá nhân" as HS
+  usecase "Đổi mật khẩu" as DMK
+  usecase "Quản lý sổ địa chỉ" as DC
+  usecase "Thêm / sửa / xóa địa chỉ" as DC1
+  usecase "Đặt địa chỉ mặc định" as DC2
+}
+
+G --> UC01
+G --> UC02
+QMK .> UC02 : <<extend>>
+QMK ..> OTP1 : <<include>>
+QMK ..> OTP2 : <<include>>
+QMK ..> OTP3 : <<include>>
+
+C --> UC03
+C --> UC04
+HS .> UC04 : <<extend>>
+DMK .> UC04 : <<extend>>
+DC .> UC04 : <<extend>>
+DC1 .> DC : <<extend>>
+DC2 .> DC : <<extend>>
+@enduml

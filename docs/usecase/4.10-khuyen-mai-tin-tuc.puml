@@ -1,0 +1,39 @@
+@startuml UC_KhuyenMai
+!pragma layout smetana
+title Hình 4.10 – Use Case quản lý khuyến mãi, voucher và tin tức (UC14)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Quản trị viên" as A
+rectangle "UC14 Quản lý khuyến mãi, voucher và tin tức" {
+  usecase "Quản lý chương trình khuyến mãi" as KM
+  usecase "Quản lý voucher" as VC
+  usecase "Quản lý tin tức" as TT
+  usecase "Thêm / sửa / xóa" as CRUD
+  usecase "Bật / tắt áp dụng" as ONOFF
+  usecase "Xuất bản / gỡ / lưu trữ bài viết" as PUB
+}
+A --> KM
+A --> VC
+A --> TT
+KM ..> CRUD : <<include>>
+VC ..> CRUD : <<include>>
+TT ..> CRUD : <<include>>
+ONOFF .> KM : <<extend>>
+ONOFF .> VC : <<extend>>
+PUB .> TT : <<extend>>
+@enduml

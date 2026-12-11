@@ -1,0 +1,836 @@
+@startuml Class_TongQuat
+!pragma layout smetana
+title Hình 5.1 – Biểu đồ lớp tổng quát
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam class {
+  BorderColor #555555
+  ArrowColor #444444
+  BackgroundColor<<Entity>> #FFFFCC
+  BackgroundColor<<Controller>> #E6E0F8
+  BackgroundColor<<Service>> #D5E8D4
+  BackgroundColor<<enumeration>> #7FD1F3
+}
+hide <<Entity>> stereotype
+hide <<Controller>> stereotype
+hide <<Service>> stereotype
+hide empty members
+
+
+package "Controller" {
+class AuthController <<Controller>> {
+  +register()
+  +login()
+  +logout()
+  +me()
+  +changePassword()
+  +forgotPassword()
+  +verifyOtp()
+  +resetPassword()
+}
+class ProfileController <<Controller>> {
+  +get()
+  +update()
+}
+class AddressController <<Controller>> {
+  +list()
+  +create()
+  +update()
+  +remove()
+}
+class CartController <<Controller>> {
+  +get()
+  +add()
+  +update()
+  +remove()
+}
+class OrderController <<Controller>> {
+  +preview()
+  +place()
+  +list()
+  +get()
+  +cancel()
+  +pay()
+  +listAdmin()
+  +getAdmin()
+  +changeStatus()
+}
+class ReviewController <<Controller>> {
+  +create()
+  +listForProduct()
+  +listAdmin()
+  +setHidden()
+}
+class ProductController <<Controller>> {
+  +listPublic()
+  +getPublic()
+  +list()
+  +get()
+  +create()
+  +update()
+  +setStatus()
+  +remove()
+}
+class VariantController <<Controller>> {
+  +generate()
+  +update()
+  +remove()
+}
+class ImageController <<Controller>> {
+  +add()
+  +update()
+  +reorder()
+  +remove()
+}
+class InventoryController <<Controller>> {
+  +list()
+  +adjust()
+  +logs()
+}
+class CatalogController <<Controller>> {
+  +masterData()
+  +promotions()
+  +vouchers()
+  +settings()
+}
+class NewsController <<Controller>> {
+  +listPublic()
+  +getPublic()
+  +listAdmin()
+  +get()
+  +create()
+  +update()
+  +changeStatus()
+  +remove()
+}
+class UserController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +setStatus()
+  +setRole()
+  +resetPassword()
+  +remove()
+}
+class RoleController <<Controller>> {
+  +list()
+  +permissions()
+  +updatePermissions()
+}
+class MasterDataController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class CrudController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class SettingController <<Controller>> {
+  +get()
+  +update()
+}
+class UploadController <<Controller>> {
+  +images()
+}
+class OverviewController <<Controller>> {
+  +get()
+}
+class StatsController <<Controller>> {
+  +get()
+}
+}
+
+package "Service" {
+class AuthService <<Service>> {
+  +register()
+  +login()
+  +changePassword()
+  +forgotPassword()
+  +verifyOtp()
+  +resetPassword()
+  +hashPassword()
+  +assertEmailAndPhoneAvailable()
+}
+class ProfileService <<Service>> {
+  +get()
+  +update()
+}
+class AddressService <<Service>> {
+  +create()
+  +update()
+  +remove()
+  +formatAddress()
+}
+class CartService <<Service>> {
+  +get()
+  +add()
+  +update()
+  +remove()
+  +loadCartLines()
+}
+class OrderService <<Service>> {
+  +preview()
+  +place()
+  +listForCustomer()
+  +getForCustomer()
+  +cancelByCustomer()
+  +payOnline()
+  +listAdmin()
+  +getAdmin()
+  +changeStatus()
+}
+class VoucherCheckService <<Service>> {
+  +evaluateVoucher()
+}
+class PricingService <<Service>> {
+  +priceFor()
+  +getRunningPromotions()
+  +invalidatePromotionCache()
+}
+class ReviewService <<Service>> {
+  +create()
+  +listForProduct()
+  +listAdmin()
+  +setHidden()
+}
+class ProductService <<Service>> {
+  +listPublic()
+  +getPublicBySlug()
+  +listAdmin()
+  +getAdmin()
+  +create()
+  +update()
+  +setStatus()
+  +remove()
+}
+class VariantService <<Service>> {
+  +generate()
+  +update()
+  +remove()
+}
+class ImageService <<Service>> {
+  +add()
+  +update()
+  +reorder()
+  +remove()
+}
+class InventoryService <<Service>> {
+  +list()
+  +adjust()
+  +detail()
+  +logs()
+}
+class MasterDataService <<Service>> {
+  +listAdmin()
+  +listPublic()
+  +getById()
+  +create()
+  +update()
+  +remove()
+}
+class PromotionService <<Service>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class VoucherService <<Service>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+  +listPublicVouchers()
+}
+class NewsService <<Service>> {
+  +listAdmin()
+  +listPublic()
+  +getPublicBySlug()
+  +getById()
+  +create()
+  +update()
+  +changeStatus()
+  +remove()
+}
+class UserService <<Service>> {
+  +list()
+  +getById()
+  +create()
+  +update()
+  +setStatus()
+  +setRole()
+  +resetPassword()
+  +remove()
+}
+class RoleService <<Service>> {
+  +list()
+  +updatePermissions()
+}
+class SettingService <<Service>> {
+  +get()
+  +update()
+}
+class OverviewService <<Service>> {
+  +getOverview()
+}
+class StatsService <<Service>> {
+  +getStats()
+}
+}
+
+package "Lớp thực thể (Entity – Prisma)" {
+class Role <<Entity>> {
+  -id : int
+  -code : RoleCode
+  -name : string
+  -description : string [0..1]
+}
+class Permission <<Entity>> {
+  -id : int
+  -code : string
+  -name : string
+  -module : string
+}
+class RolePermission <<Entity>> {
+  -roleId : int
+  -permissionId : int
+}
+class Account <<Entity>> {
+  -id : int
+  -email : string
+  -passwordHash : string
+  -roleId : int
+  -status : AccountStatus
+  -lastLogin : datetime [0..1]
+  -createdAt : datetime
+  -updatedAt : datetime
+  -deletedAt : datetime [0..1]
+}
+class Otp <<Entity>> {
+  -id : int
+  -email : string
+  -codeHash : string
+  -purpose : string
+  -attempts : int
+  -expiresAt : datetime
+  -usedAt : datetime [0..1]
+  -createdAt : datetime
+}
+class Customer <<Entity>> {
+  -id : int
+  -accountId : int
+  -fullName : string
+  -phone : string [0..1]
+  -gender : Gender [0..1]
+  -birthday : datetime [0..1]
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Address <<Entity>> {
+  -id : int
+  -customerId : int
+  -receiverName : string
+  -phone : string
+  -line : string
+  -ward : string
+  -district : string
+  -province : string
+  -isDefault : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Category <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -description : string [0..1]
+  -imageUrl : string [0..1]
+  -parentId : int [0..1]
+  -sortOrder : int
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Brand <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -description : string [0..1]
+  -logoUrl : string [0..1]
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class League <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -country : string [0..1]
+  -type : TeamType
+  -logoUrl : string [0..1]
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Team <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -shortName : string [0..1]
+  -type : TeamType
+  -country : string [0..1]
+  -leagueId : int [0..1]
+  -logoUrl : string [0..1]
+  -primaryColor : string
+  -secondaryColor : string
+  -kitPattern : KitPattern
+  -isFeatured : boolean
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class ProductType <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -description : string [0..1]
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Size <<Entity>> {
+  -id : int
+  -name : string
+  -sizeType : SizeType
+  -sortOrder : int
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Color <<Entity>> {
+  -id : int
+  -name : string
+  -hex : string
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Product <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -categoryId : int
+  -brandId : int [0..1]
+  -teamId : int [0..1]
+  -productTypeId : int [0..1]
+  -season : string [0..1]
+  -playerName : string [0..1]
+  -playerNumber : int [0..1]
+  -gender : ProductGender [0..1]
+  -material : string [0..1]
+  -description : string [0..1]
+  -basePrice : decimal
+  -salePrice : decimal [0..1]
+  -status : ProductStatus
+  -isFeatured : boolean
+  -soldCount : int
+  -ratingAvg : float
+  -ratingCount : int
+  -createdAt : datetime
+  -updatedAt : datetime
+  -deletedAt : datetime [0..1]
+}
+class ProductImage <<Entity>> {
+  -id : int
+  -productId : int
+  -url : string
+  -alt : string [0..1]
+  -colorId : int [0..1]
+  -sortOrder : int
+  -isPrimary : boolean
+}
+class ProductVariant <<Entity>> {
+  -id : int
+  -productId : int
+  -sizeId : int
+  -colorId : int
+  -sku : string
+  -price : decimal [0..1]
+  -stockQuantity : int
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class InventoryLog <<Entity>> {
+  -id : int
+  -variantId : int
+  -change : int
+  -stockAfter : int
+  -reason : InventoryReason
+  -note : string [0..1]
+  -orderId : int [0..1]
+  -createdById : int [0..1]
+  -createdAt : datetime
+}
+class Cart <<Entity>> {
+  -id : int
+  -customerId : int
+  -updatedAt : datetime
+}
+class CartItem <<Entity>> {
+  -id : int
+  -cartId : int
+  -variantId : int
+  -quantity : int
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Order <<Entity>> {
+  -id : int
+  -orderCode : string
+  -customerId : int
+  -status : OrderStatus
+  -paymentStatus : OrderPaymentStatus
+  -paymentMethod : PaymentMethod
+  -subtotal : decimal
+  -discountAmount : decimal
+  -shippingFee : decimal
+  -total : decimal
+  -voucherId : int [0..1]
+  -voucherCode : string [0..1]
+  -receiverName : string
+  -receiverPhone : string
+  -shippingAddress : string
+  -note : string [0..1]
+  -cancelReason : string [0..1]
+  -cancelledAt : datetime [0..1]
+  -deliveredAt : datetime [0..1]
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class OrderDetail <<Entity>> {
+  -id : int
+  -orderId : int
+  -variantId : int
+  -productId : int
+  -productName : string
+  -sizeName : string
+  -colorName : string
+  -imageUrl : string [0..1]
+  -unitPrice : decimal
+  -quantity : int
+  -lineTotal : decimal
+}
+class OrderStatusHistory <<Entity>> {
+  -id : int
+  -orderId : int
+  -fromStatus : string [0..1]
+  -toStatus : string
+  -note : string [0..1]
+  -changedById : int [0..1]
+  -changedAt : datetime
+}
+class Payment <<Entity>> {
+  -id : int
+  -orderId : int
+  -method : PaymentMethod
+  -amount : decimal
+  -status : PaymentStatus
+  -transactionRef : string [0..1]
+  -paidAt : datetime [0..1]
+  -createdAt : datetime
+}
+class Promotion <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -description : string [0..1]
+  -bannerUrl : string [0..1]
+  -discountType : DiscountType
+  -discountValue : decimal
+  -scope : PromotionScope
+  -categoryId : int [0..1]
+  -teamId : int [0..1]
+  -productId : int [0..1]
+  -startAt : datetime
+  -endAt : datetime
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Voucher <<Entity>> {
+  -id : int
+  -code : string
+  -description : string [0..1]
+  -discountType : DiscountType
+  -discountValue : decimal
+  -maxDiscount : decimal [0..1]
+  -minOrderValue : decimal
+  -usageLimit : int [0..1]
+  -usedCount : int
+  -perUserLimit : int [0..1]
+  -scope : VoucherScope
+  -categoryId : int [0..1]
+  -productId : int [0..1]
+  -startAt : datetime
+  -endAt : datetime
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class Review <<Entity>> {
+  -id : int
+  -customerId : int
+  -productId : int
+  -orderId : int
+  -rating : int
+  -content : string [0..1]
+  -images : string [0..1]
+  -isHidden : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class NewsCategory <<Entity>> {
+  -id : int
+  -name : string
+  -slug : string
+  -isActive : boolean
+  -createdAt : datetime
+  -updatedAt : datetime
+}
+class News <<Entity>> {
+  -id : int
+  -title : string
+  -slug : string
+  -summary : string [0..1]
+  -content : string
+  -thumbnailUrl : string [0..1]
+  -status : NewsStatus
+  -publishedAt : datetime [0..1]
+  -authorId : int [0..1]
+  -createdAt : datetime
+  -updatedAt : datetime
+  -deletedAt : datetime [0..1]
+}
+class NewsOnCategory <<Entity>> {
+  -newsId : int
+  -categoryId : int
+}
+class SystemSetting <<Entity>> {
+  -id : int
+  -storeName : string
+  -storeEmail : string [0..1]
+  -storePhone : string [0..1]
+  -storeAddress : string [0..1]
+  -currency : string
+  -shippingFee : decimal
+  -freeShipThreshold : decimal
+  -updatedAt : datetime
+}
+}
+package "Kiểu liệt kê (hằng số trong constants)" {
+enum RoleCode <<enumeration>> {
+  ADMIN
+  CUSTOMER
+}
+enum AccountStatus <<enumeration>> {
+  ACTIVE
+  LOCKED
+}
+enum Gender <<enumeration>> {
+  MALE
+  FEMALE
+  OTHER
+}
+enum TeamType <<enumeration>> {
+  CLUB
+  NATIONAL
+}
+enum KitPattern <<enumeration>> {
+  PLAIN
+  STRIPES
+  HOOPS
+  HALVES
+  SASH
+}
+enum SizeType <<enumeration>> {
+  ADULT
+  KID
+  SHOE
+  GLOVE
+  ONE
+}
+enum ProductStatus <<enumeration>> {
+  DRAFT
+  ACTIVE
+  INACTIVE
+}
+enum ProductGender <<enumeration>> {
+  MEN
+  WOMEN
+  KIDS
+  UNISEX
+}
+enum InventoryReason <<enumeration>> {
+  IMPORT
+  ADJUST
+  ORDER
+  CANCEL
+}
+enum OrderStatus <<enumeration>> {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPING
+  DELIVERED
+  CANCELLED
+}
+enum OrderPaymentStatus <<enumeration>> {
+  UNPAID
+  PAID
+  FAILED
+  REFUNDED
+}
+enum PaymentMethod <<enumeration>> {
+  COD
+  ONLINE
+}
+enum PaymentStatus <<enumeration>> {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+}
+enum DiscountType <<enumeration>> {
+  PERCENT
+  FIXED
+}
+enum PromotionScope <<enumeration>> {
+  ALL
+  CATEGORY
+  TEAM
+  PRODUCT
+}
+enum VoucherScope <<enumeration>> {
+  ALL
+  CATEGORY
+  PRODUCT
+}
+enum NewsStatus <<enumeration>> {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+}
+Role "1" -- "0..*" RolePermission
+Permission "1" -- "0..*" RolePermission
+Role "1" -- "0..*" Account
+Account "1" -- "0..1" Customer
+Customer "1" -- "0..*" Address
+Category "0..1" -- "0..*" Category : parent
+League "0..1" -- "0..*" Team
+Category "1" -- "0..*" Product
+Brand "0..1" -- "0..*" Product
+Team "0..1" -- "0..*" Product
+ProductType "0..1" -- "0..*" Product
+Product "1" -- "0..*" ProductImage
+Color "0..1" -- "0..*" ProductImage
+Product "1" -- "0..*" ProductVariant
+Size "1" -- "0..*" ProductVariant
+Color "1" -- "0..*" ProductVariant
+ProductVariant "1" -- "0..*" InventoryLog
+Customer "1" -- "0..1" Cart
+Cart "1" -- "0..*" CartItem
+ProductVariant "1" -- "0..*" CartItem
+Customer "1" -- "0..*" Order
+Voucher "0..1" -- "0..*" Order
+Order "1" -- "0..*" OrderDetail
+ProductVariant "1" -- "0..*" OrderDetail
+Product "1" -- "0..*" OrderDetail
+Order "1" -- "0..*" OrderStatusHistory
+Order "1" -- "0..*" Payment
+Category "0..1" -- "0..*" Promotion
+Team "0..1" -- "0..*" Promotion
+Product "0..1" -- "0..*" Promotion
+Category "0..1" -- "0..*" Voucher
+Product "0..1" -- "0..*" Voucher
+Customer "1" -- "0..*" Review
+Product "1" -- "0..*" Review
+Order "1" -- "0..*" Review
+Account "0..1" -- "0..*" News
+News "1" -- "0..*" NewsOnCategory
+NewsCategory "1" -- "0..*" NewsOnCategory
+
+AuthController ..> AuthService
+ProfileController ..> ProfileService
+AddressController ..> AddressService
+CartController ..> CartService
+OrderController ..> OrderService
+ReviewController ..> ReviewService
+ProductController ..> ProductService
+VariantController ..> VariantService
+ImageController ..> ImageService
+InventoryController ..> InventoryService
+CatalogController ..> MasterDataService
+CatalogController ..> PromotionService
+CatalogController ..> VoucherService
+CatalogController ..> SettingService
+NewsController ..> NewsService
+UserController ..> UserService
+RoleController ..> RoleService
+MasterDataController ..> MasterDataService
+CrudController ..> PromotionService
+CrudController ..> VoucherService
+SettingController ..> SettingService
+OverviewController ..> OverviewService
+StatsController ..> StatsService
+
+OrderService ..> AddressService
+OrderService ..> CartService
+OrderService ..> VoucherCheckService
+OrderService ..> PricingService
+CartService ..> PricingService
+ProductService ..> PricingService
+PromotionService ..> PricingService
+ProfileService ..> AuthService
+UserService ..> AuthService
+
+AuthService ..> Account
+AuthService ..> Otp
+ProfileService ..> Customer
+AddressService ..> Address
+CartService ..> Cart
+OrderService ..> Order
+OrderService ..> InventoryLog
+VoucherCheckService ..> Voucher
+PricingService ..> Promotion
+ReviewService ..> Review
+ProductService ..> Product
+VariantService ..> ProductVariant
+ImageService ..> ProductImage
+InventoryService ..> InventoryLog
+MasterDataService ..> Category
+MasterDataService ..> Team
+PromotionService ..> Promotion
+VoucherService ..> Voucher
+NewsService ..> News
+UserService ..> Account
+RoleService ..> Role
+SettingService ..> SystemSetting
+StatsService ..> Order
+OverviewService ..> Product
+
+@enduml

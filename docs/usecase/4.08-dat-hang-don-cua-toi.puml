@@ -1,0 +1,47 @@
+@startuml UC_DatHang
+!pragma layout smetana
+title Hình 4.8 – Use Case đặt hàng, đơn hàng của tôi và đánh giá (UC11, UC12, UC15)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Khách hàng" as C
+rectangle "Mua hàng" {
+  usecase "UC11 Đặt hàng và thanh toán" as UC11
+  usecase "Chọn địa chỉ giao hàng" as O1
+  usecase "Áp dụng mã giảm giá" as O2
+  usecase "Chọn phương thức thanh toán\n(COD / Online)" as O3
+  usecase "Thanh toán online" as O4
+  usecase "UC12 Xem, theo dõi và hủy đơn hàng" as UC12
+  usecase "Xem lịch sử đơn hàng" as H1
+  usecase "Xem chi tiết và dòng thời gian đơn" as H2
+  usecase "Hủy đơn hàng" as H3
+  usecase "Thanh toán lại" as H4
+  usecase "UC15 Đánh giá sản phẩm" as UC15
+}
+C --> UC11
+C --> UC12
+C --> UC15
+UC11 ..> O1 : <<include>>
+UC11 ..> O3 : <<include>>
+O2 ..> UC11 : <<extend>>
+O4 ..> UC11 : <<extend>>
+UC12 ..> H1 : <<include>>
+H2 ..> UC12 : <<extend>>
+H3 ..> UC12 : <<extend>>
+H4 ..> UC12 : <<extend>>
+UC15 ..> H2 : <<extend>>
+@enduml

@@ -1,0 +1,1075 @@
+<?xml version="1.0" encoding="UTF-8"?><XMI xmlns:UML="href://org.omg/UML/1.3" xmi.version="1.1">
+    <XMI.header>
+        <XMI.documentation>
+            <XMI.exporter>PlantUML</XMI.exporter>
+            <XMI.exporterVersion>1.2024.3</XMI.exporterVersion>
+        </XMI.documentation>
+        <XMI.metamodel xmi.name="UML" xmi.version="1.4"/>
+    </XMI.header>
+    <XMI.content>
+        <UML:Model name="PlantUML" xmi.id="model1">
+            <UML:Namespace.ownedElement>
+                <UML:Class name="Role" xmi.id="cl0003">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att106"/>
+                        <UML:Attribute name="code : RoleCode" visibility="private" xmi.id="att107"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att108"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att109"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Permission" xmi.id="cl0004">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att110"/>
+                        <UML:Attribute name="code : string" visibility="private" xmi.id="att111"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att112"/>
+                        <UML:Attribute name="module : string" visibility="private" xmi.id="att113"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="RolePermission" xmi.id="cl0005">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="roleId : int" visibility="private" xmi.id="att114"/>
+                        <UML:Attribute name="permissionId : int" visibility="private" xmi.id="att115"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Account" xmi.id="cl0006">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att116"/>
+                        <UML:Attribute name="email : string" visibility="private" xmi.id="att117"/>
+                        <UML:Attribute name="passwordHash : string" visibility="private" xmi.id="att118"/>
+                        <UML:Attribute name="roleId : int" visibility="private" xmi.id="att119"/>
+                        <UML:Attribute name="status : AccountStatus" visibility="private" xmi.id="att120"/>
+                        <UML:Attribute name="lastLogin : datetime [0..1]" visibility="private" xmi.id="att121"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att122"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att123"/>
+                        <UML:Attribute name="deletedAt : datetime [0..1]" visibility="private" xmi.id="att124"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Otp" xmi.id="cl0007">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att125"/>
+                        <UML:Attribute name="email : string" visibility="private" xmi.id="att126"/>
+                        <UML:Attribute name="codeHash : string" visibility="private" xmi.id="att127"/>
+                        <UML:Attribute name="purpose : string" visibility="private" xmi.id="att128"/>
+                        <UML:Attribute name="attempts : int" visibility="private" xmi.id="att129"/>
+                        <UML:Attribute name="expiresAt : datetime" visibility="private" xmi.id="att130"/>
+                        <UML:Attribute name="usedAt : datetime [0..1]" visibility="private" xmi.id="att131"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att132"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Customer" xmi.id="cl0008">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att133"/>
+                        <UML:Attribute name="accountId : int" visibility="private" xmi.id="att134"/>
+                        <UML:Attribute name="fullName : string" visibility="private" xmi.id="att135"/>
+                        <UML:Attribute name="phone : string [0..1]" visibility="private" xmi.id="att136"/>
+                        <UML:Attribute name="gender : Gender [0..1]" visibility="private" xmi.id="att137"/>
+                        <UML:Attribute name="birthday : datetime [0..1]" visibility="private" xmi.id="att138"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att139"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att140"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Address" xmi.id="cl0009">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att141"/>
+                        <UML:Attribute name="customerId : int" visibility="private" xmi.id="att142"/>
+                        <UML:Attribute name="receiverName : string" visibility="private" xmi.id="att143"/>
+                        <UML:Attribute name="phone : string" visibility="private" xmi.id="att144"/>
+                        <UML:Attribute name="line : string" visibility="private" xmi.id="att145"/>
+                        <UML:Attribute name="ward : string" visibility="private" xmi.id="att146"/>
+                        <UML:Attribute name="district : string" visibility="private" xmi.id="att147"/>
+                        <UML:Attribute name="province : string" visibility="private" xmi.id="att148"/>
+                        <UML:Attribute name="isDefault : boolean" visibility="private" xmi.id="att149"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att150"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att151"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Category" xmi.id="cl0010">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att152"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att153"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att154"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att155"/>
+                        <UML:Attribute name="imageUrl : string [0..1]" visibility="private" xmi.id="att156"/>
+                        <UML:Attribute name="parentId : int [0..1]" visibility="private" xmi.id="att157"/>
+                        <UML:Attribute name="sortOrder : int" visibility="private" xmi.id="att158"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att159"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att160"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att161"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Brand" xmi.id="cl0011">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att162"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att163"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att164"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att165"/>
+                        <UML:Attribute name="logoUrl : string [0..1]" visibility="private" xmi.id="att166"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att167"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att168"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att169"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="League" xmi.id="cl0012">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att170"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att171"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att172"/>
+                        <UML:Attribute name="country : string [0..1]" visibility="private" xmi.id="att173"/>
+                        <UML:Attribute name="type : TeamType" visibility="private" xmi.id="att174"/>
+                        <UML:Attribute name="logoUrl : string [0..1]" visibility="private" xmi.id="att175"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att176"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att177"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att178"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Team" xmi.id="cl0013">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att179"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att180"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att181"/>
+                        <UML:Attribute name="shortName : string [0..1]" visibility="private" xmi.id="att182"/>
+                        <UML:Attribute name="type : TeamType" visibility="private" xmi.id="att183"/>
+                        <UML:Attribute name="country : string [0..1]" visibility="private" xmi.id="att184"/>
+                        <UML:Attribute name="leagueId : int [0..1]" visibility="private" xmi.id="att185"/>
+                        <UML:Attribute name="logoUrl : string [0..1]" visibility="private" xmi.id="att186"/>
+                        <UML:Attribute name="primaryColor : string" visibility="private" xmi.id="att187"/>
+                        <UML:Attribute name="secondaryColor : string" visibility="private" xmi.id="att188"/>
+                        <UML:Attribute name="kitPattern : KitPattern" visibility="private" xmi.id="att189"/>
+                        <UML:Attribute name="isFeatured : boolean" visibility="private" xmi.id="att190"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att191"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att192"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att193"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ProductType" xmi.id="cl0014">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att194"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att195"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att196"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att197"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att198"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att199"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att200"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Size" xmi.id="cl0015">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att201"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att202"/>
+                        <UML:Attribute name="sizeType : SizeType" visibility="private" xmi.id="att203"/>
+                        <UML:Attribute name="sortOrder : int" visibility="private" xmi.id="att204"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att205"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att206"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att207"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Color" xmi.id="cl0016">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att208"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att209"/>
+                        <UML:Attribute name="hex : string" visibility="private" xmi.id="att210"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att211"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att212"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att213"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Product" xmi.id="cl0017">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att214"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att215"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att216"/>
+                        <UML:Attribute name="categoryId : int" visibility="private" xmi.id="att217"/>
+                        <UML:Attribute name="brandId : int [0..1]" visibility="private" xmi.id="att218"/>
+                        <UML:Attribute name="teamId : int [0..1]" visibility="private" xmi.id="att219"/>
+                        <UML:Attribute name="productTypeId : int [0..1]" visibility="private" xmi.id="att220"/>
+                        <UML:Attribute name="season : string [0..1]" visibility="private" xmi.id="att221"/>
+                        <UML:Attribute name="playerName : string [0..1]" visibility="private" xmi.id="att222"/>
+                        <UML:Attribute name="playerNumber : int [0..1]" visibility="private" xmi.id="att223"/>
+                        <UML:Attribute name="gender : ProductGender [0..1]" visibility="private" xmi.id="att224"/>
+                        <UML:Attribute name="material : string [0..1]" visibility="private" xmi.id="att225"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att226"/>
+                        <UML:Attribute name="basePrice : decimal" visibility="private" xmi.id="att227"/>
+                        <UML:Attribute name="salePrice : decimal [0..1]" visibility="private" xmi.id="att228"/>
+                        <UML:Attribute name="status : ProductStatus" visibility="private" xmi.id="att229"/>
+                        <UML:Attribute name="isFeatured : boolean" visibility="private" xmi.id="att230"/>
+                        <UML:Attribute name="soldCount : int" visibility="private" xmi.id="att231"/>
+                        <UML:Attribute name="ratingAvg : float" visibility="private" xmi.id="att232"/>
+                        <UML:Attribute name="ratingCount : int" visibility="private" xmi.id="att233"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att234"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att235"/>
+                        <UML:Attribute name="deletedAt : datetime [0..1]" visibility="private" xmi.id="att236"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ProductImage" xmi.id="cl0018">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att237"/>
+                        <UML:Attribute name="productId : int" visibility="private" xmi.id="att238"/>
+                        <UML:Attribute name="url : string" visibility="private" xmi.id="att239"/>
+                        <UML:Attribute name="alt : string [0..1]" visibility="private" xmi.id="att240"/>
+                        <UML:Attribute name="colorId : int [0..1]" visibility="private" xmi.id="att241"/>
+                        <UML:Attribute name="sortOrder : int" visibility="private" xmi.id="att242"/>
+                        <UML:Attribute name="isPrimary : boolean" visibility="private" xmi.id="att243"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ProductVariant" xmi.id="cl0019">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att244"/>
+                        <UML:Attribute name="productId : int" visibility="private" xmi.id="att245"/>
+                        <UML:Attribute name="sizeId : int" visibility="private" xmi.id="att246"/>
+                        <UML:Attribute name="colorId : int" visibility="private" xmi.id="att247"/>
+                        <UML:Attribute name="sku : string" visibility="private" xmi.id="att248"/>
+                        <UML:Attribute name="price : decimal [0..1]" visibility="private" xmi.id="att249"/>
+                        <UML:Attribute name="stockQuantity : int" visibility="private" xmi.id="att250"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att251"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att252"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att253"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="InventoryLog" xmi.id="cl0020">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att254"/>
+                        <UML:Attribute name="variantId : int" visibility="private" xmi.id="att255"/>
+                        <UML:Attribute name="change : int" visibility="private" xmi.id="att256"/>
+                        <UML:Attribute name="stockAfter : int" visibility="private" xmi.id="att257"/>
+                        <UML:Attribute name="reason : InventoryReason" visibility="private" xmi.id="att258"/>
+                        <UML:Attribute name="note : string [0..1]" visibility="private" xmi.id="att259"/>
+                        <UML:Attribute name="orderId : int [0..1]" visibility="private" xmi.id="att260"/>
+                        <UML:Attribute name="createdById : int [0..1]" visibility="private" xmi.id="att261"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att262"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Cart" xmi.id="cl0021">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att263"/>
+                        <UML:Attribute name="customerId : int" visibility="private" xmi.id="att264"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att265"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="CartItem" xmi.id="cl0022">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att266"/>
+                        <UML:Attribute name="cartId : int" visibility="private" xmi.id="att267"/>
+                        <UML:Attribute name="variantId : int" visibility="private" xmi.id="att268"/>
+                        <UML:Attribute name="quantity : int" visibility="private" xmi.id="att269"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att270"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att271"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Order" xmi.id="cl0023">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att272"/>
+                        <UML:Attribute name="orderCode : string" visibility="private" xmi.id="att273"/>
+                        <UML:Attribute name="customerId : int" visibility="private" xmi.id="att274"/>
+                        <UML:Attribute name="status : OrderStatus" visibility="private" xmi.id="att275"/>
+                        <UML:Attribute name="paymentStatus : OrderPaymentStatus" visibility="private" xmi.id="att276"/>
+                        <UML:Attribute name="paymentMethod : PaymentMethod" visibility="private" xmi.id="att277"/>
+                        <UML:Attribute name="subtotal : decimal" visibility="private" xmi.id="att278"/>
+                        <UML:Attribute name="discountAmount : decimal" visibility="private" xmi.id="att279"/>
+                        <UML:Attribute name="shippingFee : decimal" visibility="private" xmi.id="att280"/>
+                        <UML:Attribute name="total : decimal" visibility="private" xmi.id="att281"/>
+                        <UML:Attribute name="voucherId : int [0..1]" visibility="private" xmi.id="att282"/>
+                        <UML:Attribute name="voucherCode : string [0..1]" visibility="private" xmi.id="att283"/>
+                        <UML:Attribute name="receiverName : string" visibility="private" xmi.id="att284"/>
+                        <UML:Attribute name="receiverPhone : string" visibility="private" xmi.id="att285"/>
+                        <UML:Attribute name="shippingAddress : string" visibility="private" xmi.id="att286"/>
+                        <UML:Attribute name="note : string [0..1]" visibility="private" xmi.id="att287"/>
+                        <UML:Attribute name="cancelReason : string [0..1]" visibility="private" xmi.id="att288"/>
+                        <UML:Attribute name="cancelledAt : datetime [0..1]" visibility="private" xmi.id="att289"/>
+                        <UML:Attribute name="deliveredAt : datetime [0..1]" visibility="private" xmi.id="att290"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att291"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att292"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="OrderDetail" xmi.id="cl0024">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att293"/>
+                        <UML:Attribute name="orderId : int" visibility="private" xmi.id="att294"/>
+                        <UML:Attribute name="variantId : int" visibility="private" xmi.id="att295"/>
+                        <UML:Attribute name="productId : int" visibility="private" xmi.id="att296"/>
+                        <UML:Attribute name="productName : string" visibility="private" xmi.id="att297"/>
+                        <UML:Attribute name="sizeName : string" visibility="private" xmi.id="att298"/>
+                        <UML:Attribute name="colorName : string" visibility="private" xmi.id="att299"/>
+                        <UML:Attribute name="imageUrl : string [0..1]" visibility="private" xmi.id="att300"/>
+                        <UML:Attribute name="unitPrice : decimal" visibility="private" xmi.id="att301"/>
+                        <UML:Attribute name="quantity : int" visibility="private" xmi.id="att302"/>
+                        <UML:Attribute name="lineTotal : decimal" visibility="private" xmi.id="att303"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="OrderStatusHistory" xmi.id="cl0025">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att304"/>
+                        <UML:Attribute name="orderId : int" visibility="private" xmi.id="att305"/>
+                        <UML:Attribute name="fromStatus : string [0..1]" visibility="private" xmi.id="att306"/>
+                        <UML:Attribute name="toStatus : string" visibility="private" xmi.id="att307"/>
+                        <UML:Attribute name="note : string [0..1]" visibility="private" xmi.id="att308"/>
+                        <UML:Attribute name="changedById : int [0..1]" visibility="private" xmi.id="att309"/>
+                        <UML:Attribute name="changedAt : datetime" visibility="private" xmi.id="att310"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Payment" xmi.id="cl0026">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att311"/>
+                        <UML:Attribute name="orderId : int" visibility="private" xmi.id="att312"/>
+                        <UML:Attribute name="method : PaymentMethod" visibility="private" xmi.id="att313"/>
+                        <UML:Attribute name="amount : decimal" visibility="private" xmi.id="att314"/>
+                        <UML:Attribute name="status : PaymentStatus" visibility="private" xmi.id="att315"/>
+                        <UML:Attribute name="transactionRef : string [0..1]" visibility="private" xmi.id="att316"/>
+                        <UML:Attribute name="paidAt : datetime [0..1]" visibility="private" xmi.id="att317"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att318"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Promotion" xmi.id="cl0027">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att319"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att320"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att321"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att322"/>
+                        <UML:Attribute name="bannerUrl : string [0..1]" visibility="private" xmi.id="att323"/>
+                        <UML:Attribute name="discountType : DiscountType" visibility="private" xmi.id="att324"/>
+                        <UML:Attribute name="discountValue : decimal" visibility="private" xmi.id="att325"/>
+                        <UML:Attribute name="scope : PromotionScope" visibility="private" xmi.id="att326"/>
+                        <UML:Attribute name="categoryId : int [0..1]" visibility="private" xmi.id="att327"/>
+                        <UML:Attribute name="teamId : int [0..1]" visibility="private" xmi.id="att328"/>
+                        <UML:Attribute name="productId : int [0..1]" visibility="private" xmi.id="att329"/>
+                        <UML:Attribute name="startAt : datetime" visibility="private" xmi.id="att330"/>
+                        <UML:Attribute name="endAt : datetime" visibility="private" xmi.id="att331"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att332"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att333"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att334"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Voucher" xmi.id="cl0028">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att335"/>
+                        <UML:Attribute name="code : string" visibility="private" xmi.id="att336"/>
+                        <UML:Attribute name="description : string [0..1]" visibility="private" xmi.id="att337"/>
+                        <UML:Attribute name="discountType : DiscountType" visibility="private" xmi.id="att338"/>
+                        <UML:Attribute name="discountValue : decimal" visibility="private" xmi.id="att339"/>
+                        <UML:Attribute name="maxDiscount : decimal [0..1]" visibility="private" xmi.id="att340"/>
+                        <UML:Attribute name="minOrderValue : decimal" visibility="private" xmi.id="att341"/>
+                        <UML:Attribute name="usageLimit : int [0..1]" visibility="private" xmi.id="att342"/>
+                        <UML:Attribute name="usedCount : int" visibility="private" xmi.id="att343"/>
+                        <UML:Attribute name="perUserLimit : int [0..1]" visibility="private" xmi.id="att344"/>
+                        <UML:Attribute name="scope : VoucherScope" visibility="private" xmi.id="att345"/>
+                        <UML:Attribute name="categoryId : int [0..1]" visibility="private" xmi.id="att346"/>
+                        <UML:Attribute name="productId : int [0..1]" visibility="private" xmi.id="att347"/>
+                        <UML:Attribute name="startAt : datetime" visibility="private" xmi.id="att348"/>
+                        <UML:Attribute name="endAt : datetime" visibility="private" xmi.id="att349"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att350"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att351"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att352"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Review" xmi.id="cl0029">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att353"/>
+                        <UML:Attribute name="customerId : int" visibility="private" xmi.id="att354"/>
+                        <UML:Attribute name="productId : int" visibility="private" xmi.id="att355"/>
+                        <UML:Attribute name="orderId : int" visibility="private" xmi.id="att356"/>
+                        <UML:Attribute name="rating : int" visibility="private" xmi.id="att357"/>
+                        <UML:Attribute name="content : string [0..1]" visibility="private" xmi.id="att358"/>
+                        <UML:Attribute name="images : string [0..1]" visibility="private" xmi.id="att359"/>
+                        <UML:Attribute name="isHidden : boolean" visibility="private" xmi.id="att360"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att361"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att362"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="NewsCategory" xmi.id="cl0030">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att363"/>
+                        <UML:Attribute name="name : string" visibility="private" xmi.id="att364"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att365"/>
+                        <UML:Attribute name="isActive : boolean" visibility="private" xmi.id="att366"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att367"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att368"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="News" xmi.id="cl0031">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att369"/>
+                        <UML:Attribute name="title : string" visibility="private" xmi.id="att370"/>
+                        <UML:Attribute name="slug : string" visibility="private" xmi.id="att371"/>
+                        <UML:Attribute name="summary : string [0..1]" visibility="private" xmi.id="att372"/>
+                        <UML:Attribute name="content : string" visibility="private" xmi.id="att373"/>
+                        <UML:Attribute name="thumbnailUrl : string [0..1]" visibility="private" xmi.id="att374"/>
+                        <UML:Attribute name="status : NewsStatus" visibility="private" xmi.id="att375"/>
+                        <UML:Attribute name="publishedAt : datetime [0..1]" visibility="private" xmi.id="att376"/>
+                        <UML:Attribute name="authorId : int [0..1]" visibility="private" xmi.id="att377"/>
+                        <UML:Attribute name="createdAt : datetime" visibility="private" xmi.id="att378"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att379"/>
+                        <UML:Attribute name="deletedAt : datetime [0..1]" visibility="private" xmi.id="att380"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="NewsOnCategory" xmi.id="cl0032">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="newsId : int" visibility="private" xmi.id="att381"/>
+                        <UML:Attribute name="categoryId : int" visibility="private" xmi.id="att382"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="SystemSetting" xmi.id="cl0033">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="Entity"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="id : int" visibility="private" xmi.id="att383"/>
+                        <UML:Attribute name="storeName : string" visibility="private" xmi.id="att384"/>
+                        <UML:Attribute name="storeEmail : string [0..1]" visibility="private" xmi.id="att385"/>
+                        <UML:Attribute name="storePhone : string [0..1]" visibility="private" xmi.id="att386"/>
+                        <UML:Attribute name="storeAddress : string [0..1]" visibility="private" xmi.id="att387"/>
+                        <UML:Attribute name="currency : string" visibility="private" xmi.id="att388"/>
+                        <UML:Attribute name="shippingFee : decimal" visibility="private" xmi.id="att389"/>
+                        <UML:Attribute name="freeShipThreshold : decimal" visibility="private" xmi.id="att390"/>
+                        <UML:Attribute name="updatedAt : datetime" visibility="private" xmi.id="att391"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="RoleCode" xmi.id="cl0035">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="ADMIN" xmi.id="att392"/>
+                        <UML:Attribute name="CUSTOMER" xmi.id="att393"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="AccountStatus" xmi.id="cl0036">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="ACTIVE" xmi.id="att394"/>
+                        <UML:Attribute name="LOCKED" xmi.id="att395"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="Gender" xmi.id="cl0037">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="MALE" xmi.id="att396"/>
+                        <UML:Attribute name="FEMALE" xmi.id="att397"/>
+                        <UML:Attribute name="OTHER" xmi.id="att398"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="TeamType" xmi.id="cl0038">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="CLUB" xmi.id="att399"/>
+                        <UML:Attribute name="NATIONAL" xmi.id="att400"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="KitPattern" xmi.id="cl0039">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="PLAIN" xmi.id="att401"/>
+                        <UML:Attribute name="STRIPES" xmi.id="att402"/>
+                        <UML:Attribute name="HOOPS" xmi.id="att403"/>
+                        <UML:Attribute name="HALVES" xmi.id="att404"/>
+                        <UML:Attribute name="SASH" xmi.id="att405"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="SizeType" xmi.id="cl0040">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="ADULT" xmi.id="att406"/>
+                        <UML:Attribute name="KID" xmi.id="att407"/>
+                        <UML:Attribute name="SHOE" xmi.id="att408"/>
+                        <UML:Attribute name="GLOVE" xmi.id="att409"/>
+                        <UML:Attribute name="ONE" xmi.id="att410"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ProductStatus" xmi.id="cl0041">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="DRAFT" xmi.id="att411"/>
+                        <UML:Attribute name="ACTIVE" xmi.id="att412"/>
+                        <UML:Attribute name="INACTIVE" xmi.id="att413"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="ProductGender" xmi.id="cl0042">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="MEN" xmi.id="att414"/>
+                        <UML:Attribute name="WOMEN" xmi.id="att415"/>
+                        <UML:Attribute name="KIDS" xmi.id="att416"/>
+                        <UML:Attribute name="UNISEX" xmi.id="att417"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="InventoryReason" xmi.id="cl0043">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="IMPORT" xmi.id="att418"/>
+                        <UML:Attribute name="ADJUST" xmi.id="att419"/>
+                        <UML:Attribute name="ORDER" xmi.id="att420"/>
+                        <UML:Attribute name="CANCEL" xmi.id="att421"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="OrderStatus" xmi.id="cl0044">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="PENDING" xmi.id="att422"/>
+                        <UML:Attribute name="CONFIRMED" xmi.id="att423"/>
+                        <UML:Attribute name="PROCESSING" xmi.id="att424"/>
+                        <UML:Attribute name="SHIPPING" xmi.id="att425"/>
+                        <UML:Attribute name="DELIVERED" xmi.id="att426"/>
+                        <UML:Attribute name="CANCELLED" xmi.id="att427"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="OrderPaymentStatus" xmi.id="cl0045">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="UNPAID" xmi.id="att428"/>
+                        <UML:Attribute name="PAID" xmi.id="att429"/>
+                        <UML:Attribute name="FAILED" xmi.id="att430"/>
+                        <UML:Attribute name="REFUNDED" xmi.id="att431"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="PaymentMethod" xmi.id="cl0046">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="COD" xmi.id="att432"/>
+                        <UML:Attribute name="ONLINE" xmi.id="att433"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="PaymentStatus" xmi.id="cl0047">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="PENDING" xmi.id="att434"/>
+                        <UML:Attribute name="SUCCESS" xmi.id="att435"/>
+                        <UML:Attribute name="FAILED" xmi.id="att436"/>
+                        <UML:Attribute name="CANCELLED" xmi.id="att437"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="DiscountType" xmi.id="cl0048">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="PERCENT" xmi.id="att438"/>
+                        <UML:Attribute name="FIXED" xmi.id="att439"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="PromotionScope" xmi.id="cl0049">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="ALL" xmi.id="att440"/>
+                        <UML:Attribute name="CATEGORY" xmi.id="att441"/>
+                        <UML:Attribute name="TEAM" xmi.id="att442"/>
+                        <UML:Attribute name="PRODUCT" xmi.id="att443"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="VoucherScope" xmi.id="cl0050">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="ALL" xmi.id="att444"/>
+                        <UML:Attribute name="CATEGORY" xmi.id="att445"/>
+                        <UML:Attribute name="PRODUCT" xmi.id="att446"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Class name="NewsStatus" xmi.id="cl0051">
+                    <UML:ModelElement.stereotype>
+                        <UML:Stereotype name="enumeration"/>
+                    </UML:ModelElement.stereotype>
+                    <UML:Classifier.feature>
+                        <UML:Attribute name="DRAFT" xmi.id="att447"/>
+                        <UML:Attribute name="PUBLISHED" xmi.id="att448"/>
+                        <UML:Attribute name="ARCHIVED" xmi.id="att449"/>
+                    </UML:Classifier.feature>
+                </UML:Class>
+                <UML:Association namespace="model1" xmi.id="ass450">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass450" name="1" type="cl0003" xmi.id="end451">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass450" name="0..*" type="cl0005" xmi.id="end452">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass453">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass453" name="1" type="cl0004" xmi.id="end454">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass453" name="0..*" type="cl0005" xmi.id="end455">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass456">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass456" name="1" type="cl0003" xmi.id="end457">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass456" name="0..*" type="cl0006" xmi.id="end458">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass459">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass459" name="1" type="cl0006" xmi.id="end460">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass459" name="0..1" type="cl0008" xmi.id="end461">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass462">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass462" name="1" type="cl0008" xmi.id="end463">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass462" name="0..*" type="cl0009" xmi.id="end464">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association name="parent" namespace="model1" xmi.id="ass465">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass465" name="0..1" type="cl0010" xmi.id="end466">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass465" name="0..*" type="cl0010" xmi.id="end467">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass468">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass468" name="0..1" type="cl0012" xmi.id="end469">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass468" name="0..*" type="cl0013" xmi.id="end470">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass471">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass471" name="1" type="cl0010" xmi.id="end472">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass471" name="0..*" type="cl0017" xmi.id="end473">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass474">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass474" name="0..1" type="cl0011" xmi.id="end475">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass474" name="0..*" type="cl0017" xmi.id="end476">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass477">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass477" name="0..1" type="cl0013" xmi.id="end478">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass477" name="0..*" type="cl0017" xmi.id="end479">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass480">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass480" name="0..1" type="cl0014" xmi.id="end481">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass480" name="0..*" type="cl0017" xmi.id="end482">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass483">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass483" name="1" type="cl0017" xmi.id="end484">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass483" name="0..*" type="cl0018" xmi.id="end485">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass486">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass486" name="0..1" type="cl0016" xmi.id="end487">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass486" name="0..*" type="cl0018" xmi.id="end488">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass489">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass489" name="1" type="cl0017" xmi.id="end490">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass489" name="0..*" type="cl0019" xmi.id="end491">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass492">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass492" name="1" type="cl0015" xmi.id="end493">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass492" name="0..*" type="cl0019" xmi.id="end494">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass495">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass495" name="1" type="cl0016" xmi.id="end496">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass495" name="0..*" type="cl0019" xmi.id="end497">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass498">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass498" name="1" type="cl0019" xmi.id="end499">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass498" name="0..*" type="cl0020" xmi.id="end500">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass501">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass501" name="1" type="cl0008" xmi.id="end502">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass501" name="0..1" type="cl0021" xmi.id="end503">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass504">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass504" name="1" type="cl0021" xmi.id="end505">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass504" name="0..*" type="cl0022" xmi.id="end506">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass507">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass507" name="1" type="cl0019" xmi.id="end508">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass507" name="0..*" type="cl0022" xmi.id="end509">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass510">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass510" name="1" type="cl0008" xmi.id="end511">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass510" name="0..*" type="cl0023" xmi.id="end512">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass513">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass513" name="0..1" type="cl0028" xmi.id="end514">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass513" name="0..*" type="cl0023" xmi.id="end515">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass516">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass516" name="1" type="cl0023" xmi.id="end517">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass516" name="0..*" type="cl0024" xmi.id="end518">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass519">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass519" name="1" type="cl0019" xmi.id="end520">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass519" name="0..*" type="cl0024" xmi.id="end521">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass522">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass522" name="1" type="cl0017" xmi.id="end523">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass522" name="0..*" type="cl0024" xmi.id="end524">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass525">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass525" name="1" type="cl0023" xmi.id="end526">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass525" name="0..*" type="cl0025" xmi.id="end527">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass528">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass528" name="1" type="cl0023" xmi.id="end529">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass528" name="0..*" type="cl0026" xmi.id="end530">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass531">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass531" name="0..1" type="cl0010" xmi.id="end532">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass531" name="0..*" type="cl0027" xmi.id="end533">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass534">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass534" name="0..1" type="cl0013" xmi.id="end535">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass534" name="0..*" type="cl0027" xmi.id="end536">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass537">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass537" name="0..1" type="cl0017" xmi.id="end538">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass537" name="0..*" type="cl0027" xmi.id="end539">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass540">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass540" name="0..1" type="cl0010" xmi.id="end541">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass540" name="0..*" type="cl0028" xmi.id="end542">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass543">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass543" name="0..1" type="cl0017" xmi.id="end544">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass543" name="0..*" type="cl0028" xmi.id="end545">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass546">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass546" name="1" type="cl0008" xmi.id="end547">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass546" name="0..*" type="cl0029" xmi.id="end548">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass549">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass549" name="1" type="cl0017" xmi.id="end550">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass549" name="0..*" type="cl0029" xmi.id="end551">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass552">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass552" name="1" type="cl0023" xmi.id="end553">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass552" name="0..*" type="cl0029" xmi.id="end554">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass555">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass555" name="0..1" type="cl0006" xmi.id="end556">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass555" name="0..*" type="cl0031" xmi.id="end557">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass558">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass558" name="1" type="cl0031" xmi.id="end559">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass558" name="0..*" type="cl0032" xmi.id="end560">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+                <UML:Association namespace="model1" xmi.id="ass561">
+                    <UML:Association.connection>
+                        <UML:AssociationEnd association="ass561" name="1" type="cl0030" xmi.id="end562">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                        <UML:AssociationEnd association="ass561" name="0..*" type="cl0032" xmi.id="end563">
+                            <UML:AssociationEnd.participant/>
+                        </UML:AssociationEnd>
+                    </UML:Association.connection>
+                </UML:Association>
+            </UML:Namespace.ownedElement>
+        </UML:Model>
+    </XMI.content>
+</XMI>

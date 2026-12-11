@@ -1,0 +1,588 @@
+{
+  "project": "Website bán đồ bóng đá — Nhóm 26",
+  "sprintLengthWeeks": 2,
+  "labels": {
+    "DOC": "Tài liệu",
+    "BE": "Backend",
+    "FE": "Frontend",
+    "DB": "Cơ sở dữ liệu",
+    "UI": "Thiết kế"
+  },
+  "sprints": [
+    {
+      "name": "Sprint 1",
+      "title": "Sprint 1 — Khởi động & phân tích (Báo cáo tiến độ #1)",
+      "goal": "Hiểu nghiệp vụ, chốt phạm vi, dựng công cụ làm việc nhóm."
+    },
+    {
+      "name": "Sprint 2",
+      "title": "Sprint 2 — Thiết kế hệ thống (Báo cáo tiến độ #2)",
+      "goal": "Có bản thiết kế đủ để code theo và khớp với code thực tế."
+    },
+    {
+      "name": "Sprint 3",
+      "title": "Sprint 3 — UI/UX, rà soát & hoàn thiện Phase 1 (Báo cáo tiến độ #3)",
+      "goal": "Sửa các lỗi của báo cáo #2, có quy trình thiết kế rõ ràng, repo sạch sẽ và chạy được."
+    },
+    {
+      "name": "Sprint 4",
+      "title": "Sprint 4 — Phase 2a: Quản lý sản phẩm",
+      "goal": "Admin tạo được sản phẩm đầy đủ biến thể và hình ảnh."
+    },
+    {
+      "name": "Sprint 5",
+      "title": "Sprint 5 — Phase 2b: Tìm kiếm, chi tiết sản phẩm & tồn kho",
+      "goal": "Khách tìm và xem được sản phẩm; admin quản lý được tồn kho."
+    },
+    {
+      "name": "Sprint 6",
+      "title": "Sprint 6 — Phase 3a: Giỏ hàng & đặt hàng",
+      "goal": "Khách đặt được đơn hàng và tồn kho luôn chính xác."
+    },
+    {
+      "name": "Sprint 7",
+      "title": "Sprint 7 — Phase 3b: Thanh toán, vòng đời đơn hàng & đánh giá",
+      "goal": "Hoàn tất quy trình sau đặt hàng: thanh toán, xử lý, giao hàng, đánh giá."
+    },
+    {
+      "name": "Sprint 8",
+      "title": "Sprint 8 — Thống kê, kiểm thử & bàn giao",
+      "goal": "Hoàn thiện, kiểm thử toàn hệ thống và chuẩn bị báo cáo cuối kỳ."
+    }
+  ],
+  "epics": [
+    {
+      "key": "EP1",
+      "name": "Khảo sát & phân tích",
+      "description": "Tìm hiểu nghiệp vụ bán đồ bóng đá, xác định phạm vi và mô hình hóa yêu cầu bằng UML.",
+      "stories": [
+        {
+          "id": "S1-1",
+          "summary": "Project proposal",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Lý do chọn đề tài, mục tiêu, actor, 3 phase, công nghệ sử dụng"
+        },
+        {
+          "id": "S1-2",
+          "summary": "Báo cáo khảo sát hệ thống",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 5,
+          "description": "So sánh hệ thống tham khảo, đặc điểm sản phẩm, 6 vấn đề nghiệp vụ cần giải quyết"
+        },
+        {
+          "id": "S1-3",
+          "summary": "Use case tổng quát + đặc tả UC01–UC17",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 5,
+          "description": "Sơ đồ use case theo actor và bảng đặc tả từng use case"
+        },
+        {
+          "id": "S1-4",
+          "summary": "Activity diagram",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Đăng ký, đăng nhập, quên mật khẩu, tìm kiếm/lọc, thêm giỏ hàng, đặt hàng, quản lý sản phẩm"
+        },
+        {
+          "id": "S1-5",
+          "summary": "Sequence diagram",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Đăng nhập (JWT), thêm vào giỏ (kiểm tra tồn kho), đặt hàng (transaction trừ kho), thanh toán"
+        },
+        {
+          "id": "S1-6",
+          "summary": "Khởi tạo repo GitHub",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 1,
+          "description": "Repo Himass2609/Football, .gitignore, CLAUDE.md — đã hoàn thành"
+        },
+        {
+          "id": "S1-7",
+          "summary": "Khởi tạo Jira",
+          "sprint": "Sprint 1",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 2,
+          "description": "Tạo project, 7 epic, các sprint và backlog theo tài liệu này"
+        }
+      ]
+    },
+    {
+      "key": "EP2",
+      "name": "Thiết kế hệ thống",
+      "description": "Thiết kế lớp, cơ sở dữ liệu, kiến trúc và API; giữ tài liệu thiết kế khớp với code.",
+      "stories": [
+        {
+          "id": "S2-1",
+          "summary": "Class diagram",
+          "sprint": "Sprint 2",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 5,
+          "description": "Lớp thực thể (Product, ProductVariant, Order...) và các lớp Service/Repository chính"
+        },
+        {
+          "id": "S2-2",
+          "summary": "Thiết kế database",
+          "sprint": "Sprint 2",
+          "labels": [
+            "DB"
+          ],
+          "storyPoints": 5,
+          "description": "ERD + mô tả bảng, đối chiếu với server/prisma/schema.prisma"
+        },
+        {
+          "id": "S2-3",
+          "summary": "Cập nhật mục CSDL trong báo cáo",
+          "sprint": "Sprint 2",
+          "labels": [
+            "DB",
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Bỏ Product.StockQuantity và ProductSizeMapping → thay bằng ProductVariant (size + màu + tồn kho). Bổ sung Payment, Voucher, Promotion, Address, OrderStatusHistory"
+        },
+        {
+          "id": "S2-4",
+          "summary": "Kiến trúc tổng thể",
+          "sprint": "Sprint 2",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Sơ đồ Client ↔ REST API ↔ Service ↔ Repository ↔ SQL Server; sơ đồ triển khai"
+        },
+        {
+          "id": "S2-5",
+          "summary": "Thiết kế API",
+          "sprint": "Sprint 2",
+          "labels": [
+            "BE",
+            "DOC"
+          ],
+          "storyPoints": 5,
+          "description": "Bảng endpoint (auth / public / admin), chuẩn response và mã lỗi, Postman collection"
+        },
+        {
+          "id": "S2-6",
+          "summary": "Rà soát chéo tài liệu",
+          "sprint": "Sprint 2",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 2,
+          "description": "Mỗi thành viên giải thích được: lý do tách Variant, lưu giá tại thời điểm đặt, vòng đời trạng thái đơn hàng"
+        },
+        {
+          "id": "S3-1",
+          "summary": "Sửa các lỗi của báo cáo #2",
+          "sprint": "Sprint 3",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Danh sách lỗi theo nhận xét của thầy → trạng thái đã sửa"
+        }
+      ]
+    },
+    {
+      "key": "EP3",
+      "name": "UI/UX",
+      "description": "Quy trình và công cụ thiết kế giao diện: user flow, wireframe, design system, prototype.",
+      "stories": [
+        {
+          "id": "S3-2",
+          "summary": "Quy trình thiết kế giao diện",
+          "sprint": "Sprint 3",
+          "labels": [
+            "UI",
+            "DOC"
+          ],
+          "storyPoints": 3,
+          "description": "Moodboard → User flow (FigJam) → Wireframe low-fi (Figma) → Design system (màu, chữ, component) → Hi-fi → Prototype có click chuyển trang"
+        },
+        {
+          "id": "S3-3",
+          "summary": "Wireframe & prototype",
+          "sprint": "Sprint 3",
+          "labels": [
+            "UI"
+          ],
+          "storyPoints": 8,
+          "description": "Trang chủ, danh sách SP, chi tiết SP, giỏ hàng, checkout, đăng nhập, tài khoản, admin dashboard, admin sản phẩm"
+        }
+      ]
+    },
+    {
+      "key": "EP4",
+      "name": "Phase 1 – Nền tảng",
+      "description": "Authentication, RBAC, dữ liệu nền (danh mục, thương hiệu, đội bóng, size, màu), khuyến mãi, voucher, tin tức.",
+      "stories": [
+        {
+          "id": "S3-4",
+          "summary": "Chuẩn hóa repo",
+          "sprint": "Sprint 3",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 2,
+          "description": "README cách chạy, .env.example, quy ước commit và branch (feature/<phase>-<module>), làm việc qua Pull Request"
+        },
+        {
+          "id": "S3-5",
+          "summary": "Review & kiểm thử code Phase 1",
+          "sprint": "Sprint 3",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Cả nhóm đọc hiểu code; test đăng ký, đăng nhập, quên mật khẩu (OTP), phân quyền, CRUD dữ liệu nền, voucher, tin tức"
+        },
+        {
+          "id": "S3-6",
+          "summary": "Sửa lỗi Phase 1 phát hiện khi test",
+          "sprint": "Sprint 3",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 3,
+          "description": "Các issue trên Jira/GitHub đã đóng"
+        }
+      ]
+    },
+    {
+      "key": "EP5",
+      "name": "Phase 2 – Sản phẩm & tồn kho",
+      "description": "Quản lý sản phẩm, biến thể (size × màu), hình ảnh, tìm kiếm/lọc và tồn kho theo từng biến thể.",
+      "stories": [
+        {
+          "id": "S4-1",
+          "summary": "API CRUD sản phẩm",
+          "sprint": "Sprint 4",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 5,
+          "description": "Tạo/sửa/xóa mềm, đổi trạng thái DRAFT/ACTIVE/INACTIVE, slug tự sinh"
+        },
+        {
+          "id": "S4-2",
+          "summary": "API biến thể sản phẩm",
+          "sprint": "Sprint 4",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 5,
+          "description": "Sinh hàng loạt Size × Color, SKU duy nhất, giá riêng theo biến thể (tùy chọn)"
+        },
+        {
+          "id": "S4-3",
+          "summary": "Ảnh sản phẩm",
+          "sprint": "Sprint 4",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 3,
+          "description": "Upload nhiều ảnh, sắp thứ tự, chọn ảnh chính, gắn ảnh theo màu"
+        },
+        {
+          "id": "S4-4",
+          "summary": "Trang admin sản phẩm",
+          "sprint": "Sprint 4",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 8,
+          "description": "Danh sách + bộ lọc; form nhiều tab: thông tin / biến thể / ảnh"
+        },
+        {
+          "id": "S4-5",
+          "summary": "Seed ~30 sản phẩm mẫu",
+          "sprint": "Sprint 4",
+          "labels": [
+            "DB"
+          ],
+          "storyPoints": 2,
+          "description": "Có biến thể và tồn kho để demo"
+        },
+        {
+          "id": "S5-1",
+          "summary": "API tìm kiếm / lọc / sắp xếp / phân trang",
+          "sprint": "Sprint 5",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 5,
+          "description": "Lọc theo từ khóa, danh mục, đội, hãng, size, màu, khoảng giá; sắp xếp theo giá / mới nhất / bán chạy"
+        },
+        {
+          "id": "S5-2",
+          "summary": "Trang danh sách sản phẩm",
+          "sprint": "Sprint 5",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Bộ lọc giữ trên URL, dạng bottom sheet trên mobile"
+        },
+        {
+          "id": "S5-3",
+          "summary": "Trang chi tiết sản phẩm",
+          "sprint": "Sprint 5",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Gallery ảnh, chọn size/màu, biến thể hết hàng bị khóa, bảng size"
+        },
+        {
+          "id": "S5-4",
+          "summary": "Quản lý tồn kho",
+          "sprint": "Sprint 5",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Nhập kho, điều chỉnh số lượng, cảnh báo sắp hết hàng"
+        },
+        {
+          "id": "S5-5",
+          "summary": "Áp giá khuyến mãi",
+          "sprint": "Sprint 5",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 3,
+          "description": "Giá sau khuyến mãi tính ở server theo phạm vi (toàn shop / danh mục / đội bóng)"
+        },
+        {
+          "id": "S5-6",
+          "summary": "Nối dữ liệu thật vào trang chủ",
+          "sprint": "Sprint 5",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 3,
+          "description": "Mục New Season, Best Sellers; hiển thị logo thật của đội bóng"
+        }
+      ]
+    },
+    {
+      "key": "EP6",
+      "name": "Phase 3 – Mua hàng & đơn hàng",
+      "description": "Sổ địa chỉ, giỏ hàng, voucher, đặt hàng, thanh toán, vòng đời đơn hàng, đánh giá và thống kê.",
+      "stories": [
+        {
+          "id": "S6-1",
+          "summary": "Sổ địa chỉ",
+          "sprint": "Sprint 6",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 3,
+          "description": "Thêm/sửa/xóa địa chỉ, chọn địa chỉ mặc định"
+        },
+        {
+          "id": "S6-2",
+          "summary": "Giỏ hàng",
+          "sprint": "Sprint 6",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Thêm/sửa/xóa; kiểm tra tồn kho khi thêm và khi đổi số lượng"
+        },
+        {
+          "id": "S6-3",
+          "summary": "Áp dụng voucher",
+          "sprint": "Sprint 6",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 3,
+          "description": "Kiểm tra thời hạn, lượt dùng, giá trị đơn tối thiểu, phạm vi, mức giảm tối đa"
+        },
+        {
+          "id": "S6-4",
+          "summary": "Tạo đơn hàng",
+          "sprint": "Sprint 6",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 8,
+          "description": "Một transaction: trừ kho có điều kiện, lưu snapshot giá vào OrderDetail, sinh mã đơn, tăng lượt dùng voucher"
+        },
+        {
+          "id": "S6-5",
+          "summary": "Trang checkout & xác nhận đơn",
+          "sprint": "Sprint 6",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Tóm tắt đơn, phí ship / miễn phí ship, chọn phương thức thanh toán"
+        },
+        {
+          "id": "S6-6",
+          "summary": "Kiểm thử tranh chấp tồn kho",
+          "sprint": "Sprint 6",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 2,
+          "description": "Hai người cùng đặt biến thể cuối cùng → chỉ một đơn thành công"
+        },
+        {
+          "id": "S7-1",
+          "summary": "Thanh toán COD + online (sandbox, vd. VNPay)",
+          "sprint": "Sprint 7",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 8,
+          "description": "Thanh toán thất bại vẫn giữ đơn và cho phép thanh toán lại"
+        },
+        {
+          "id": "S7-2",
+          "summary": "Vòng đời đơn hàng",
+          "sprint": "Sprint 7",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 3,
+          "description": "PENDING → CONFIRMED → PROCESSING → SHIPPING → DELIVERED; ghi lịch sử trạng thái"
+        },
+        {
+          "id": "S7-3",
+          "summary": "Hủy đơn hàng",
+          "sprint": "Sprint 7",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 3,
+          "description": "Khách hủy khi PENDING, admin hủy đến CONFIRMED; hoàn kho và hoàn lượt voucher"
+        },
+        {
+          "id": "S7-4",
+          "summary": "Admin quản lý đơn hàng",
+          "sprint": "Sprint 7",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Lọc theo trạng thái, xem chi tiết, chuyển trạng thái"
+        },
+        {
+          "id": "S7-5",
+          "summary": "Đơn hàng của tôi",
+          "sprint": "Sprint 7",
+          "labels": [
+            "FE"
+          ],
+          "storyPoints": 3,
+          "description": "Danh sách đơn, timeline trạng thái"
+        },
+        {
+          "id": "S7-6",
+          "summary": "Đánh giá sản phẩm",
+          "sprint": "Sprint 7",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Chỉ khi đơn đã DELIVERED, mỗi sản phẩm/đơn một lần; admin ẩn được đánh giá"
+        },
+        {
+          "id": "S8-1",
+          "summary": "Dashboard thống kê",
+          "sprint": "Sprint 8",
+          "labels": [
+            "BE",
+            "FE"
+          ],
+          "storyPoints": 5,
+          "description": "Doanh thu theo thời gian, số đơn, sản phẩm bán chạy, tồn kho thấp"
+        }
+      ]
+    },
+    {
+      "key": "EP7",
+      "name": "Kiểm thử & bàn giao",
+      "description": "Kiểm thử toàn hệ thống, sửa lỗi, triển khai demo và hoàn thiện báo cáo cuối kỳ.",
+      "stories": [
+        {
+          "id": "S8-2",
+          "summary": "Kiểm thử tổng thể",
+          "sprint": "Sprint 8",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 5,
+          "description": "Test case theo UC01–UC17, biên bản kiểm thử"
+        },
+        {
+          "id": "S8-3",
+          "summary": "Sửa lỗi, tối ưu giao diện mobile",
+          "sprint": "Sprint 8",
+          "labels": [
+            "FE",
+            "BE"
+          ],
+          "storyPoints": 5,
+          "description": "Không còn lỗi mức nghiêm trọng"
+        },
+        {
+          "id": "S8-4",
+          "summary": "Triển khai demo (tùy chọn)",
+          "sprint": "Sprint 8",
+          "labels": [
+            "BE"
+          ],
+          "storyPoints": 3,
+          "description": "Chạy được trên máy demo hoặc server"
+        },
+        {
+          "id": "S8-5",
+          "summary": "Báo cáo cuối kỳ & slide",
+          "sprint": "Sprint 8",
+          "labels": [
+            "DOC"
+          ],
+          "storyPoints": 5,
+          "description": "Toàn bộ tài liệu cập nhật khớp với hệ thống thực tế"
+        }
+      ]
+    }
+  ]
+}

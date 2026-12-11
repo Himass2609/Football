@@ -1,0 +1,174 @@
+@startuml Class_Service
+!pragma layout smetana
+title Hình 5.5 – Biểu đồ lớp Service
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam class {
+  BorderColor #555555
+  ArrowColor #444444
+  BackgroundColor<<Entity>> #FFFFCC
+  BackgroundColor<<Controller>> #E6E0F8
+  BackgroundColor<<Service>> #D5E8D4
+  BackgroundColor<<enumeration>> #7FD1F3
+}
+hide <<Entity>> stereotype
+hide <<Controller>> stereotype
+hide <<Service>> stereotype
+hide empty members
+
+
+
+package "Service" {
+class AuthService <<Service>> {
+  +register()
+  +login()
+  +changePassword()
+  +forgotPassword()
+  +verifyOtp()
+  +resetPassword()
+  +hashPassword()
+  +assertEmailAndPhoneAvailable()
+}
+class ProfileService <<Service>> {
+  +get()
+  +update()
+}
+class AddressService <<Service>> {
+  +create()
+  +update()
+  +remove()
+  +formatAddress()
+}
+class CartService <<Service>> {
+  +get()
+  +add()
+  +update()
+  +remove()
+  +loadCartLines()
+}
+class OrderService <<Service>> {
+  +preview()
+  +place()
+  +listForCustomer()
+  +getForCustomer()
+  +cancelByCustomer()
+  +payOnline()
+  +listAdmin()
+  +getAdmin()
+  +changeStatus()
+}
+class VoucherCheckService <<Service>> {
+  +evaluateVoucher()
+}
+class PricingService <<Service>> {
+  +priceFor()
+  +getRunningPromotions()
+  +invalidatePromotionCache()
+}
+class ReviewService <<Service>> {
+  +create()
+  +listForProduct()
+  +listAdmin()
+  +setHidden()
+}
+class ProductService <<Service>> {
+  +listPublic()
+  +getPublicBySlug()
+  +listAdmin()
+  +getAdmin()
+  +create()
+  +update()
+  +setStatus()
+  +remove()
+}
+class VariantService <<Service>> {
+  +generate()
+  +update()
+  +remove()
+}
+class ImageService <<Service>> {
+  +add()
+  +update()
+  +reorder()
+  +remove()
+}
+class InventoryService <<Service>> {
+  +list()
+  +adjust()
+  +detail()
+  +logs()
+}
+class MasterDataService <<Service>> {
+  +listAdmin()
+  +listPublic()
+  +getById()
+  +create()
+  +update()
+  +remove()
+}
+class PromotionService <<Service>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class VoucherService <<Service>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+  +listPublicVouchers()
+}
+class NewsService <<Service>> {
+  +listAdmin()
+  +listPublic()
+  +getPublicBySlug()
+  +getById()
+  +create()
+  +update()
+  +changeStatus()
+  +remove()
+}
+class UserService <<Service>> {
+  +list()
+  +getById()
+  +create()
+  +update()
+  +setStatus()
+  +setRole()
+  +resetPassword()
+  +remove()
+}
+class RoleService <<Service>> {
+  +list()
+  +updatePermissions()
+}
+class SettingService <<Service>> {
+  +get()
+  +update()
+}
+class OverviewService <<Service>> {
+  +getOverview()
+}
+class StatsService <<Service>> {
+  +getStats()
+}
+}
+
+OrderService ..> AddressService
+OrderService ..> CartService
+OrderService ..> VoucherCheckService
+OrderService ..> PricingService
+CartService ..> PricingService
+ProductService ..> PricingService
+PromotionService ..> PricingService
+ProfileService ..> AuthService
+UserService ..> AuthService
+@enduml

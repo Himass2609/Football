@@ -1,0 +1,41 @@
+@startuml UC_QuanLyDonHang
+!pragma layout smetana
+title Hình 4.9 – Use Case quản lý đơn hàng và đánh giá (UC13, UC15)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Quản trị viên" as A
+rectangle "Quản lý đơn hàng và đánh giá" {
+  usecase "UC13 Quản lý đơn hàng" as UC13
+  usecase "Xem danh sách, tìm kiếm, lọc đơn" as Q1
+  usecase "Xem chi tiết đơn hàng" as Q2
+  usecase "Cập nhật trạng thái đơn" as Q3
+  usecase "Hủy đơn hàng" as Q4
+  usecase "Ghi lịch sử trạng thái" as Q5
+  usecase "Hoàn kho và hoàn lượt voucher" as Q6
+  usecase "Quản lý đánh giá (ẩn / hiện)" as R1
+}
+A --> UC13
+A --> R1
+UC13 ..> Q1 : <<include>>
+Q2 .> UC13 : <<extend>>
+Q3 .> Q2 : <<extend>>
+Q4 .> Q2 : <<extend>>
+Q3 ..> Q5 : <<include>>
+Q4 ..> Q5 : <<include>>
+Q4 ..> Q6 : <<include>>
+@enduml

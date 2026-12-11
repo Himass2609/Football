@@ -1,0 +1,36 @@
+@startuml UC_QuanLyDanhMuc
+!pragma layout smetana
+title Hình 4.6 – Use Case quản lý danh mục và dữ liệu nền (UC09)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Quản trị viên" as A
+rectangle "UC09 Quản lý danh mục và dữ liệu nền" {
+  usecase "Chọn loại dữ liệu:\nDanh mục, Thương hiệu, Giải đấu, Đội bóng,\nLoại sản phẩm, Size, Màu, Chuyên mục tin" as D0
+  usecase "Xem danh sách, tìm kiếm" as D1
+  usecase "Thêm mới" as D2
+  usecase "Sửa" as D3
+  usecase "Ngừng / kích hoạt sử dụng" as D4
+  usecase "Xóa (khi chưa được sử dụng)" as D5
+}
+A --> D1
+A --> D2
+A --> D3
+A --> D4
+A --> D5
+D1 ..> D0 : <<include>>
+@enduml

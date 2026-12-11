@@ -1,0 +1,44 @@
+@startuml UC_XemSanPham
+!pragma layout smetana
+title Hình 4.4 – Use Case xem và tìm kiếm sản phẩm (UC06, UC07)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Khách vãng lai" as G
+actor "Khách hàng" as C
+C -up-|> G
+rectangle "Xem và tìm kiếm" {
+  usecase "UC06 Xem sản phẩm và tin tức" as UC06
+  usecase "Xem danh sách sản phẩm" as S1
+  usecase "Xem chi tiết sản phẩm\n(ảnh, giá, size, màu, tồn kho, đánh giá)" as S2
+  usecase "Xem sản phẩm theo đội bóng / giải đấu" as S3
+  usecase "Xem tin tức" as S4
+  usecase "UC07 Tìm kiếm và lọc sản phẩm" as UC07
+  usecase "Tìm theo từ khóa" as F1
+  usecase "Lọc theo danh mục, thương hiệu,\nđội bóng, giải đấu, size, màu, khoảng giá" as F2
+  usecase "Sắp xếp và phân trang" as F3
+}
+G --> UC06
+G --> UC07
+S1 .> UC06 : <<extend>>
+S2 .> UC06 : <<extend>>
+S3 .> UC06 : <<extend>>
+S4 .> UC06 : <<extend>>
+F1 .> UC07 : <<extend>>
+F2 .> UC07 : <<extend>>
+F3 .> UC07 : <<extend>>
+@enduml

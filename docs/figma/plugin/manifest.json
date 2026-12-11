@@ -1,0 +1,13 @@
+{
+  "name": "JERSEY Wireframe – hoàn thiện",
+  "id": "jersey-wireframe-finish",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:3000"],
+    "reasoning": "Lấy ảnh sản phẩm và logo đội bóng từ website JERSEY chạy trên máy (npm run dev) để gắn vào trang Prototype."
+  }
+}

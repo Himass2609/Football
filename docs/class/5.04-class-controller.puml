@@ -1,0 +1,156 @@
+@startuml Class_Controller
+!pragma layout smetana
+title Hình 5.4 – Biểu đồ lớp Controller
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam class {
+  BorderColor #555555
+  ArrowColor #444444
+  BackgroundColor<<Entity>> #FFFFCC
+  BackgroundColor<<Controller>> #E6E0F8
+  BackgroundColor<<Service>> #D5E8D4
+  BackgroundColor<<enumeration>> #7FD1F3
+}
+hide <<Entity>> stereotype
+hide <<Controller>> stereotype
+hide <<Service>> stereotype
+hide empty members
+
+
+
+package "Controller" {
+class AuthController <<Controller>> {
+  +register()
+  +login()
+  +logout()
+  +me()
+  +changePassword()
+  +forgotPassword()
+  +verifyOtp()
+  +resetPassword()
+}
+class ProfileController <<Controller>> {
+  +get()
+  +update()
+}
+class AddressController <<Controller>> {
+  +list()
+  +create()
+  +update()
+  +remove()
+}
+class CartController <<Controller>> {
+  +get()
+  +add()
+  +update()
+  +remove()
+}
+class OrderController <<Controller>> {
+  +preview()
+  +place()
+  +list()
+  +get()
+  +cancel()
+  +pay()
+  +listAdmin()
+  +getAdmin()
+  +changeStatus()
+}
+class ReviewController <<Controller>> {
+  +create()
+  +listForProduct()
+  +listAdmin()
+  +setHidden()
+}
+class ProductController <<Controller>> {
+  +listPublic()
+  +getPublic()
+  +list()
+  +get()
+  +create()
+  +update()
+  +setStatus()
+  +remove()
+}
+class VariantController <<Controller>> {
+  +generate()
+  +update()
+  +remove()
+}
+class ImageController <<Controller>> {
+  +add()
+  +update()
+  +reorder()
+  +remove()
+}
+class InventoryController <<Controller>> {
+  +list()
+  +adjust()
+  +logs()
+}
+class CatalogController <<Controller>> {
+  +masterData()
+  +promotions()
+  +vouchers()
+  +settings()
+}
+class NewsController <<Controller>> {
+  +listPublic()
+  +getPublic()
+  +listAdmin()
+  +get()
+  +create()
+  +update()
+  +changeStatus()
+  +remove()
+}
+class UserController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +setStatus()
+  +setRole()
+  +resetPassword()
+  +remove()
+}
+class RoleController <<Controller>> {
+  +list()
+  +permissions()
+  +updatePermissions()
+}
+class MasterDataController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class CrudController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class SettingController <<Controller>> {
+  +get()
+  +update()
+}
+class UploadController <<Controller>> {
+  +images()
+}
+class OverviewController <<Controller>> {
+  +get()
+}
+class StatsController <<Controller>> {
+  +get()
+}
+}
+
+@enduml

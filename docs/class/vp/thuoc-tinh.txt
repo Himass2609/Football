@@ -1,0 +1,482 @@
+THUỘC TÍNH TỪNG LỚP – sơ đồ lớp JERSEY (sinh từ docs/class/5.02-class-thuc-the.puml)
+Cách dùng trong Visual Paradigm: chọn lớp → Alt+Shift+A → dán MỘT dòng → Enter (VP tự tạo dòng kế tiếp) → dán dòng sau…
+
+=== Role ===
+-id : int
+-code : RoleCode
+-name : string
+-description : string [0..1]
+
+=== Permission ===
+-id : int
+-code : string
+-name : string
+-module : string
+
+=== RolePermission ===
+-roleId : int
+-permissionId : int
+
+=== Account ===
+-id : int
+-email : string
+-passwordHash : string
+-roleId : int
+-status : AccountStatus
+-lastLogin : datetime [0..1]
+-createdAt : datetime
+-updatedAt : datetime
+-deletedAt : datetime [0..1]
+
+=== Otp ===
+-id : int
+-email : string
+-codeHash : string
+-purpose : string
+-attempts : int
+-expiresAt : datetime
+-usedAt : datetime [0..1]
+-createdAt : datetime
+
+=== Customer ===
+-id : int
+-accountId : int
+-fullName : string
+-phone : string [0..1]
+-gender : Gender [0..1]
+-birthday : datetime [0..1]
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Address ===
+-id : int
+-customerId : int
+-receiverName : string
+-phone : string
+-line : string
+-ward : string
+-district : string
+-province : string
+-isDefault : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Category ===
+-id : int
+-name : string
+-slug : string
+-description : string [0..1]
+-imageUrl : string [0..1]
+-parentId : int [0..1]
+-sortOrder : int
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Brand ===
+-id : int
+-name : string
+-slug : string
+-description : string [0..1]
+-logoUrl : string [0..1]
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== League ===
+-id : int
+-name : string
+-slug : string
+-country : string [0..1]
+-type : TeamType
+-logoUrl : string [0..1]
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Team ===
+-id : int
+-name : string
+-slug : string
+-shortName : string [0..1]
+-type : TeamType
+-country : string [0..1]
+-leagueId : int [0..1]
+-logoUrl : string [0..1]
+-primaryColor : string
+-secondaryColor : string
+-kitPattern : KitPattern
+-isFeatured : boolean
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== ProductType ===
+-id : int
+-name : string
+-slug : string
+-description : string [0..1]
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Size ===
+-id : int
+-name : string
+-sizeType : SizeType
+-sortOrder : int
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Color ===
+-id : int
+-name : string
+-hex : string
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Product ===
+-id : int
+-name : string
+-slug : string
+-categoryId : int
+-brandId : int [0..1]
+-teamId : int [0..1]
+-productTypeId : int [0..1]
+-season : string [0..1]
+-playerName : string [0..1]
+-playerNumber : int [0..1]
+-gender : ProductGender [0..1]
+-material : string [0..1]
+-description : string [0..1]
+-basePrice : decimal
+-salePrice : decimal [0..1]
+-status : ProductStatus
+-isFeatured : boolean
+-soldCount : int
+-ratingAvg : float
+-ratingCount : int
+-createdAt : datetime
+-updatedAt : datetime
+-deletedAt : datetime [0..1]
+
+=== ProductImage ===
+-id : int
+-productId : int
+-url : string
+-alt : string [0..1]
+-colorId : int [0..1]
+-sortOrder : int
+-isPrimary : boolean
+
+=== ProductVariant ===
+-id : int
+-productId : int
+-sizeId : int
+-colorId : int
+-sku : string
+-price : decimal [0..1]
+-stockQuantity : int
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== InventoryLog ===
+-id : int
+-variantId : int
+-change : int
+-stockAfter : int
+-reason : InventoryReason
+-note : string [0..1]
+-orderId : int [0..1]
+-createdById : int [0..1]
+-createdAt : datetime
+
+=== Cart ===
+-id : int
+-customerId : int
+-updatedAt : datetime
+
+=== CartItem ===
+-id : int
+-cartId : int
+-variantId : int
+-quantity : int
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Order ===
+-id : int
+-orderCode : string
+-customerId : int
+-status : OrderStatus
+-paymentStatus : OrderPaymentStatus
+-paymentMethod : PaymentMethod
+-subtotal : decimal
+-discountAmount : decimal
+-shippingFee : decimal
+-total : decimal
+-voucherId : int [0..1]
+-voucherCode : string [0..1]
+-receiverName : string
+-receiverPhone : string
+-shippingAddress : string
+-note : string [0..1]
+-cancelReason : string [0..1]
+-cancelledAt : datetime [0..1]
+-deliveredAt : datetime [0..1]
+-createdAt : datetime
+-updatedAt : datetime
+
+=== OrderDetail ===
+-id : int
+-orderId : int
+-variantId : int
+-productId : int
+-productName : string
+-sizeName : string
+-colorName : string
+-imageUrl : string [0..1]
+-unitPrice : decimal
+-quantity : int
+-lineTotal : decimal
+
+=== OrderStatusHistory ===
+-id : int
+-orderId : int
+-fromStatus : string [0..1]
+-toStatus : string
+-note : string [0..1]
+-changedById : int [0..1]
+-changedAt : datetime
+
+=== Payment ===
+-id : int
+-orderId : int
+-method : PaymentMethod
+-amount : decimal
+-status : PaymentStatus
+-transactionRef : string [0..1]
+-paidAt : datetime [0..1]
+-createdAt : datetime
+
+=== Promotion ===
+-id : int
+-name : string
+-slug : string
+-description : string [0..1]
+-bannerUrl : string [0..1]
+-discountType : DiscountType
+-discountValue : decimal
+-scope : PromotionScope
+-categoryId : int [0..1]
+-teamId : int [0..1]
+-productId : int [0..1]
+-startAt : datetime
+-endAt : datetime
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Voucher ===
+-id : int
+-code : string
+-description : string [0..1]
+-discountType : DiscountType
+-discountValue : decimal
+-maxDiscount : decimal [0..1]
+-minOrderValue : decimal
+-usageLimit : int [0..1]
+-usedCount : int
+-perUserLimit : int [0..1]
+-scope : VoucherScope
+-categoryId : int [0..1]
+-productId : int [0..1]
+-startAt : datetime
+-endAt : datetime
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== Review ===
+-id : int
+-customerId : int
+-productId : int
+-orderId : int
+-rating : int
+-content : string [0..1]
+-images : string [0..1]
+-isHidden : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== NewsCategory ===
+-id : int
+-name : string
+-slug : string
+-isActive : boolean
+-createdAt : datetime
+-updatedAt : datetime
+
+=== News ===
+-id : int
+-title : string
+-slug : string
+-summary : string [0..1]
+-content : string
+-thumbnailUrl : string [0..1]
+-status : NewsStatus
+-publishedAt : datetime [0..1]
+-authorId : int [0..1]
+-createdAt : datetime
+-updatedAt : datetime
+-deletedAt : datetime [0..1]
+
+=== NewsOnCategory ===
+-newsId : int
+-categoryId : int
+
+=== SystemSetting ===
+-id : int
+-storeName : string
+-storeEmail : string [0..1]
+-storePhone : string [0..1]
+-storeAddress : string [0..1]
+-currency : string
+-shippingFee : decimal
+-freeShipThreshold : decimal
+-updatedAt : datetime
+
+=== «enumeration» RoleCode ===
+ADMIN
+CUSTOMER
+
+=== «enumeration» AccountStatus ===
+ACTIVE
+LOCKED
+
+=== «enumeration» Gender ===
+MALE
+FEMALE
+OTHER
+
+=== «enumeration» TeamType ===
+CLUB
+NATIONAL
+
+=== «enumeration» KitPattern ===
+PLAIN
+STRIPES
+HOOPS
+HALVES
+SASH
+
+=== «enumeration» SizeType ===
+ADULT
+KID
+SHOE
+GLOVE
+ONE
+
+=== «enumeration» ProductStatus ===
+DRAFT
+ACTIVE
+INACTIVE
+
+=== «enumeration» ProductGender ===
+MEN
+WOMEN
+KIDS
+UNISEX
+
+=== «enumeration» InventoryReason ===
+IMPORT
+ADJUST
+ORDER
+CANCEL
+
+=== «enumeration» OrderStatus ===
+PENDING
+CONFIRMED
+PROCESSING
+SHIPPING
+DELIVERED
+CANCELLED
+
+=== «enumeration» OrderPaymentStatus ===
+UNPAID
+PAID
+FAILED
+REFUNDED
+
+=== «enumeration» PaymentMethod ===
+COD
+ONLINE
+
+=== «enumeration» PaymentStatus ===
+PENDING
+SUCCESS
+FAILED
+CANCELLED
+
+=== «enumeration» DiscountType ===
+PERCENT
+FIXED
+
+=== «enumeration» PromotionScope ===
+ALL
+CATEGORY
+TEAM
+PRODUCT
+
+=== «enumeration» VoucherScope ===
+ALL
+CATEGORY
+PRODUCT
+
+=== «enumeration» NewsStatus ===
+DRAFT
+PUBLISHED
+ARCHIVED
+
+=== QUAN HỆ (Association) ===
+Role "1" -- "0..*" RolePermission
+Permission "1" -- "0..*" RolePermission
+Role "1" -- "0..*" Account
+Account "1" -- "0..1" Customer
+Customer "1" -- "0..*" Address
+Category "0..1" -- "0..*" Category : parent
+League "0..1" -- "0..*" Team
+Category "1" -- "0..*" Product
+Brand "0..1" -- "0..*" Product
+Team "0..1" -- "0..*" Product
+ProductType "0..1" -- "0..*" Product
+Product "1" -- "0..*" ProductImage
+Color "0..1" -- "0..*" ProductImage
+Product "1" -- "0..*" ProductVariant
+Size "1" -- "0..*" ProductVariant
+Color "1" -- "0..*" ProductVariant
+ProductVariant "1" -- "0..*" InventoryLog
+Customer "1" -- "0..1" Cart
+Cart "1" -- "0..*" CartItem
+ProductVariant "1" -- "0..*" CartItem
+Customer "1" -- "0..*" Order
+Voucher "0..1" -- "0..*" Order
+Order "1" -- "0..*" OrderDetail
+ProductVariant "1" -- "0..*" OrderDetail
+Product "1" -- "0..*" OrderDetail
+Order "1" -- "0..*" OrderStatusHistory
+Order "1" -- "0..*" Payment
+Category "0..1" -- "0..*" Promotion
+Team "0..1" -- "0..*" Promotion
+Product "0..1" -- "0..*" Promotion
+Category "0..1" -- "0..*" Voucher
+Product "0..1" -- "0..*" Voucher
+Customer "1" -- "0..*" Review
+Product "1" -- "0..*" Review
+Order "1" -- "0..*" Review
+Account "0..1" -- "0..*" News
+News "1" -- "0..*" NewsOnCategory
+NewsCategory "1" -- "0..*" NewsOnCategory

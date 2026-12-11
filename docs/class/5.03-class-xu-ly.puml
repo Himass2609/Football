@@ -1,0 +1,330 @@
+@startuml Class_XuLy
+!pragma layout smetana
+title Hình 5.3 – Biểu đồ lớp xử lý (Controller – Service)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam class {
+  BorderColor #555555
+  ArrowColor #444444
+  BackgroundColor<<Entity>> #FFFFCC
+  BackgroundColor<<Controller>> #E6E0F8
+  BackgroundColor<<Service>> #D5E8D4
+  BackgroundColor<<enumeration>> #7FD1F3
+}
+hide <<Entity>> stereotype
+hide <<Controller>> stereotype
+hide <<Service>> stereotype
+hide empty members
+
+
+left to right direction
+
+package "Controller" {
+class AuthController <<Controller>> {
+  +register()
+  +login()
+  +logout()
+  +me()
+  +changePassword()
+  +forgotPassword()
+  +verifyOtp()
+  +resetPassword()
+}
+class ProfileController <<Controller>> {
+  +get()
+  +update()
+}
+class AddressController <<Controller>> {
+  +list()
+  +create()
+  +update()
+  +remove()
+}
+class CartController <<Controller>> {
+  +get()
+  +add()
+  +update()
+  +remove()
+}
+class OrderController <<Controller>> {
+  +preview()
+  +place()
+  +list()
+  +get()
+  +cancel()
+  +pay()
+  +listAdmin()
+  +getAdmin()
+  +changeStatus()
+}
+class ReviewController <<Controller>> {
+  +create()
+  +listForProduct()
+  +listAdmin()
+  +setHidden()
+}
+class ProductController <<Controller>> {
+  +listPublic()
+  +getPublic()
+  +list()
+  +get()
+  +create()
+  +update()
+  +setStatus()
+  +remove()
+}
+class VariantController <<Controller>> {
+  +generate()
+  +update()
+  +remove()
+}
+class ImageController <<Controller>> {
+  +add()
+  +update()
+  +reorder()
+  +remove()
+}
+class InventoryController <<Controller>> {
+  +list()
+  +adjust()
+  +logs()
+}
+class CatalogController <<Controller>> {
+  +masterData()
+  +promotions()
+  +vouchers()
+  +settings()
+}
+class NewsController <<Controller>> {
+  +listPublic()
+  +getPublic()
+  +listAdmin()
+  +get()
+  +create()
+  +update()
+  +changeStatus()
+  +remove()
+}
+class UserController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +setStatus()
+  +setRole()
+  +resetPassword()
+  +remove()
+}
+class RoleController <<Controller>> {
+  +list()
+  +permissions()
+  +updatePermissions()
+}
+class MasterDataController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class CrudController <<Controller>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class SettingController <<Controller>> {
+  +get()
+  +update()
+}
+class UploadController <<Controller>> {
+  +images()
+}
+class OverviewController <<Controller>> {
+  +get()
+}
+class StatsController <<Controller>> {
+  +get()
+}
+}
+
+package "Service" {
+class AuthService <<Service>> {
+  +register()
+  +login()
+  +changePassword()
+  +forgotPassword()
+  +verifyOtp()
+  +resetPassword()
+  +hashPassword()
+  +assertEmailAndPhoneAvailable()
+}
+class ProfileService <<Service>> {
+  +get()
+  +update()
+}
+class AddressService <<Service>> {
+  +create()
+  +update()
+  +remove()
+  +formatAddress()
+}
+class CartService <<Service>> {
+  +get()
+  +add()
+  +update()
+  +remove()
+  +loadCartLines()
+}
+class OrderService <<Service>> {
+  +preview()
+  +place()
+  +listForCustomer()
+  +getForCustomer()
+  +cancelByCustomer()
+  +payOnline()
+  +listAdmin()
+  +getAdmin()
+  +changeStatus()
+}
+class VoucherCheckService <<Service>> {
+  +evaluateVoucher()
+}
+class PricingService <<Service>> {
+  +priceFor()
+  +getRunningPromotions()
+  +invalidatePromotionCache()
+}
+class ReviewService <<Service>> {
+  +create()
+  +listForProduct()
+  +listAdmin()
+  +setHidden()
+}
+class ProductService <<Service>> {
+  +listPublic()
+  +getPublicBySlug()
+  +listAdmin()
+  +getAdmin()
+  +create()
+  +update()
+  +setStatus()
+  +remove()
+}
+class VariantService <<Service>> {
+  +generate()
+  +update()
+  +remove()
+}
+class ImageService <<Service>> {
+  +add()
+  +update()
+  +reorder()
+  +remove()
+}
+class InventoryService <<Service>> {
+  +list()
+  +adjust()
+  +detail()
+  +logs()
+}
+class MasterDataService <<Service>> {
+  +listAdmin()
+  +listPublic()
+  +getById()
+  +create()
+  +update()
+  +remove()
+}
+class PromotionService <<Service>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+}
+class VoucherService <<Service>> {
+  +list()
+  +get()
+  +create()
+  +update()
+  +remove()
+  +listPublicVouchers()
+}
+class NewsService <<Service>> {
+  +listAdmin()
+  +listPublic()
+  +getPublicBySlug()
+  +getById()
+  +create()
+  +update()
+  +changeStatus()
+  +remove()
+}
+class UserService <<Service>> {
+  +list()
+  +getById()
+  +create()
+  +update()
+  +setStatus()
+  +setRole()
+  +resetPassword()
+  +remove()
+}
+class RoleService <<Service>> {
+  +list()
+  +updatePermissions()
+}
+class SettingService <<Service>> {
+  +get()
+  +update()
+}
+class OverviewService <<Service>> {
+  +getOverview()
+}
+class StatsService <<Service>> {
+  +getStats()
+}
+}
+
+AuthController ..> AuthService
+ProfileController ..> ProfileService
+AddressController ..> AddressService
+CartController ..> CartService
+OrderController ..> OrderService
+ReviewController ..> ReviewService
+ProductController ..> ProductService
+VariantController ..> VariantService
+ImageController ..> ImageService
+InventoryController ..> InventoryService
+CatalogController ..> MasterDataService
+CatalogController ..> PromotionService
+CatalogController ..> VoucherService
+CatalogController ..> SettingService
+NewsController ..> NewsService
+UserController ..> UserService
+RoleController ..> RoleService
+MasterDataController ..> MasterDataService
+CrudController ..> PromotionService
+CrudController ..> VoucherService
+SettingController ..> SettingService
+OverviewController ..> OverviewService
+StatsController ..> StatsService
+
+OrderService ..> AddressService
+OrderService ..> CartService
+OrderService ..> VoucherCheckService
+OrderService ..> PricingService
+CartService ..> PricingService
+ProductService ..> PricingService
+PromotionService ..> PricingService
+ProfileService ..> AuthService
+UserService ..> AuthService
+
+@enduml

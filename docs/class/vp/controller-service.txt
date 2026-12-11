@@ -1,0 +1,266 @@
+=== CONTROLLER (mau tim, stereotype <<controller>>) ===
+
+[AuthController]  --> dung: AuthService
++register(req, res)
++login(req, res)
++logout(req, res)
++me(req, res)
++changePassword(req, res)
++forgotPassword(req, res)
++verifyOtp(req, res)
++resetPassword(req, res)
+
+[ProfileController]  --> dung: ProfileService
++get(req, res)
++update(req, res)
+
+[AddressController]  --> dung: AddressService
++list(req, res)
++create(req, res)
++update(req, res)
++remove(req, res)
+
+[CartController]  --> dung: CartService
++get(req, res)
++add(req, res)
++update(req, res)
++remove(req, res)
+
+[OrderController]  --> dung: OrderService
++preview(req, res)
++place(req, res)
++list(req, res)
++get(req, res)
++cancel(req, res)
++pay(req, res)
++listAdmin(req, res)
++getAdmin(req, res)
++changeStatus(req, res)
+
+[ReviewController]  --> dung: ReviewService
++create(req, res)
++listForProduct(req, res)
++listAdmin(req, res)
++setHidden(req, res)
+
+[ProductController]  --> dung: ProductService
++listPublic(req, res)
++getPublic(req, res)
++list(req, res)
++get(req, res)
++create(req, res)
++update(req, res)
++setStatus(req, res)
++remove(req, res)
+
+[VariantController]  --> dung: VariantService
++generate(req, res)
++update(req, res)
++remove(req, res)
+
+[ImageController]  --> dung: ImageService
++add(req, res)
++update(req, res)
++reorder(req, res)
++remove(req, res)
+
+[InventoryController]  --> dung: InventoryService
++list(req, res)
++adjust(req, res)
++logs(req, res)
+
+[CatalogController]  --> dung: MasterDataService, PromotionService, VoucherService, SettingService
++masterData(req, res)
++promotions(req, res)
++vouchers(req, res)
++settings(req, res)
+
+[NewsController]  --> dung: NewsService
++listPublic(req, res)
++getPublic(req, res)
++listAdmin(req, res)
++get(req, res)
++create(req, res)
++update(req, res)
++changeStatus(req, res)
++remove(req, res)
+
+[UserController]  --> dung: UserService
++list(req, res)
++get(req, res)
++create(req, res)
++update(req, res)
++setStatus(req, res)
++setRole(req, res)
++resetPassword(req, res)
++remove(req, res)
+
+[RoleController]  --> dung: RoleService
++list(req, res)
++permissions(req, res)
++updatePermissions(req, res)
+
+[MasterDataController]  --> dung: MasterDataService
++list(req, res)
++get(req, res)
++create(req, res)
++update(req, res)
++remove(req, res)
+
+[CrudController]  --> dung: PromotionService, VoucherService
++list(req, res)
++get(req, res)
++create(req, res)
++update(req, res)
++remove(req, res)
+
+[SettingController]  --> dung: SettingService
++get(req, res)
++update(req, res)
+
+[UploadController]  --> dung: 
++images(req, res)
+
+[OverviewController]  --> dung: OverviewService
++get(req, res)
+
+[StatsController]  --> dung: StatsService
++get(req, res)
+
+=== SERVICE (mau xanh la, stereotype <<service>>) ===
+
+[AuthService]
++register()
++login()
++changePassword()
++forgotPassword()
++verifyOtp()
++resetPassword()
++hashPassword()
++assertEmailAndPhoneAvailable()
+
+[ProfileService]
++get()
++update()
+
+[AddressService]
++create()
++update()
++remove()
++formatAddress()
+
+[CartService]
++get()
++add()
++update()
++remove()
++loadCartLines()
+
+[OrderService]
++preview()
++place()
++listForCustomer()
++getForCustomer()
++cancelByCustomer()
++payOnline()
++listAdmin()
++getAdmin()
++changeStatus()
+
+[VoucherCheckService]
++evaluateVoucher()
+
+[PricingService]
++priceFor()
++getRunningPromotions()
++invalidatePromotionCache()
+
+[ReviewService]
++create()
++listForProduct()
++listAdmin()
++setHidden()
+
+[ProductService]
++listPublic()
++getPublicBySlug()
++listAdmin()
++getAdmin()
++create()
++update()
++setStatus()
++remove()
+
+[VariantService]
++generate()
++update()
++remove()
+
+[ImageService]
++add()
++update()
++reorder()
++remove()
+
+[InventoryService]
++list()
++adjust()
++detail()
++logs()
+
+[MasterDataService]
++listAdmin()
++listPublic()
++getById()
++create()
++update()
++remove()
+
+[PromotionService]
++list()
++get()
++create()
++update()
++remove()
+
+[VoucherService]
++list()
++get()
++create()
++update()
++remove()
++listPublicVouchers()
+
+[NewsService]
++listAdmin()
++listPublic()
++getPublicBySlug()
++getById()
++create()
++update()
++changeStatus()
++remove()
+
+[UserService]
++list()
++getById()
++create()
++update()
++setStatus()
++setRole()
++resetPassword()
++remove()
+
+[RoleService]
++list()
++updatePermissions()
+
+[SettingService]
++get()
++update()
+
+[OverviewService]
++getOverview()
+
+[StatsService]
++getStats()

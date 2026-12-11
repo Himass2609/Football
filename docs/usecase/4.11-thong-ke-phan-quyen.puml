@@ -1,0 +1,42 @@
+@startuml UC_ThongKePhanQuyen
+!pragma layout smetana
+title Hình 4.11 – Use Case thống kê, phân quyền và cấu hình (UC16, UC17)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #1F2937
+skinparam usecase {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam actor {
+  BackgroundColor #7FD3F7
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #EAF7FE
+  BorderColor #1F2937
+}
+left to right direction
+actor "Quản trị viên" as A
+rectangle "Quản trị hệ thống" {
+  usecase "UC16 Xem thống kê" as UC16
+  usecase "Xem chỉ số tổng quan\n(doanh thu, đơn hàng, khách hàng, sắp hết hàng)" as T1
+  usecase "Xem biểu đồ doanh thu theo kỳ\n(7 / 30 / 90 / 365 ngày)" as T2
+  usecase "Xem sản phẩm bán chạy" as T3
+  usecase "UC17 Phân quyền và cấu hình hệ thống" as UC17
+  usecase "Xem vai trò và quyền" as R1
+  usecase "Cập nhật quyền của vai trò" as R2
+  usecase "Gán vai trò cho tài khoản" as R3
+  usecase "Cấu hình cửa hàng\n(thông tin, phí ship, ngưỡng free ship)" as R4
+}
+A --> UC16
+A --> UC17
+UC16 ..> T1 : <<include>>
+T2 .> UC16 : <<extend>>
+T3 .> UC16 : <<extend>>
+UC17 ..> R1 : <<include>>
+R2 .> UC17 : <<extend>>
+R3 .> UC17 : <<extend>>
+R4 .> UC17 : <<extend>>
+@enduml
