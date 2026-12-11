@@ -12,3 +12,7 @@ ff.png
 
 # Ảnh sản phẩm thật (có logo thương hiệu/CLB) — chép thủ công vào image/ ở mỗi máy
 image/
+
+# File khóa / bản sao lưu tự động của Visual Paradigm
+*.vpp.lck
+*.vpp.bak_*
