@@ -1,7 +1,7 @@
 // Mọi lời gọi API đi qua đây: gắn JWT, chuẩn hóa lỗi, tự đăng xuất khi token hết hạn
 import { clearSession, getToken } from './auth-store.js';
 
-const BASE_URL = '/api/v1';
+const BASE_URL = '/api';
 
 export class ApiError extends Error {
   constructor(status, { code = 'UNKNOWN', message = 'Đã có lỗi xảy ra', details = [] } = {}) {

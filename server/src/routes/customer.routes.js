@@ -29,7 +29,7 @@ const guard = (permission) => [authenticate, requirePermission(permission), requ
 
 export const customerRouter = Router();
 
-// Sổ địa chỉ: /api/v1/account/addresses
+// Sổ địa chỉ: /api/account/addresses
 const addresses = Router();
 addresses.use(guard(P.PROFILE_MANAGE));
 addresses.get('/', addressController.list);

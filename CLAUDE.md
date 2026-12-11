@@ -161,12 +161,12 @@ Bảng trong docx là bản nháp; triển khai theo mô hình đã chuẩn hóa
 
 ## 6. Quy ước API
 
-- Prefix `/api/v1`. Danh từ số nhiều, kebab-case: `/api/v1/products`, `/api/v1/admin/orders/:id/status`.
+- Prefix `/api` (chỉ có một phiên bản, không dùng `/v1`). Danh từ số nhiều, kebab-case: `/api/products`, `/api/admin/orders/:id/status`.
 - Response thành công: `{ "success": true, "data": ..., "meta": { "page", "limit", "total" } }`
 - Response lỗi: `{ "success": false, "error": { "code": "OUT_OF_STOCK", "message": "...", "details": [] } }`
 - HTTP code đúng nghĩa: 400 validate, 401 chưa đăng nhập, 403 sai quyền, 404, 409 xung đột (trùng email, hết hàng), 422 vi phạm nghiệp vụ.
 - Danh sách sản phẩm: `GET /products?q=&category=&brand=&team=&size=&color=&minPrice=&maxPrice=&sort=price_asc|price_desc|newest|best_selling&page=1&limit=12`
-- Endpoint admin nằm dưới `/api/v1/admin/*` và luôn có `auth + requireRole('ADMIN')`.
+- Endpoint admin nằm dưới `/api/admin/*` và luôn có `auth + requireRole('ADMIN')`.
 
 ---
 
@@ -276,7 +276,7 @@ npm install
 cp .env.example .env              # DATABASE_URL, SHADOW_DATABASE_URL, JWT_SECRET, SMTP_*
 npm run db:migrate                # prisma migrate dev — tạo/cập nhật schema
 npm run db:seed                   # dữ liệu mẫu (chạy lại nhiều lần an toàn)
-npm run dev                       # nodemon → http://localhost:3000 (phục vụ cả /client và /api/v1)
+npm run dev                       # nodemon → http://localhost:3000 (phục vụ cả /client và /api)
 ```
 
 - DB dev: SQL Server Express `localhost:1433`, database `JerseyShop` (+ `JerseyShop_shadow` cho migrate), login riêng `jersey_app`.

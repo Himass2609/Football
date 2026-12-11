@@ -36,12 +36,12 @@ app.use(cors({ origin: env.isDev ? true : env.appUrl }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(env.isDev ? 'dev' : 'combined'));
 
-app.get('/api/v1/health', (_req, res) => res.json({ success: true, data: { status: 'ok', time: new Date() } }));
-app.use('/api/v1/auth', authRouter);
-app.use('/api/v1/account', accountRouter);
-app.use('/api/v1/admin', adminRouter);
-app.use('/api/v1', customerRouter);
-app.use('/api/v1', publicRouter);
+app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok', time: new Date() } }));
+app.use('/api/auth', authRouter);
+app.use('/api/account', accountRouter);
+app.use('/api/admin', adminRouter);
+app.use('/api', customerRouter);
+app.use('/api', publicRouter);
 app.use('/api', notFoundHandler);
 
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));
