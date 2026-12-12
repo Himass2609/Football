@@ -10,8 +10,8 @@ server/uploads/*
 buoi1_cdth.docx
 ff.png
 
-# Ảnh sản phẩm thật (có logo thương hiệu/CLB) — chép thủ công vào image/ ở mỗi máy
-image/
+# Ảnh kèm theo sơ đồ — chỉ giữ trên máy (ảnh sản phẩm ở image/ gốc repo thì có commit)
+sodo/image/
 
 # File khóa / bản sao lưu tự động của Visual Paradigm
 *.vpp.lck

@@ -20,7 +20,7 @@ Mở http://localhost:3000. Lần đầu mất vài phút để tải image, t�
 | Quản trị | `admin@jersey.vn` | `Admin@123` |
 | Khách hàng | `customer@jersey.vn` | `Customer@123` |
 
-Ảnh sản phẩm thật không có trên GitHub. Chép thư mục `image/` vào gốc dự án **trước khi chạy lần đầu**; nếu thiếu, giao diện dùng áo vẽ minh họa.
+Ảnh sản phẩm nằm sẵn trong thư mục `image/`, không cần tải thêm.
 
 | Việc cần làm | Lệnh |
 |---|---|
