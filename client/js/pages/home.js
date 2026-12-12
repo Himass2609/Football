@@ -7,8 +7,9 @@ import { $, $$, emptyState, formatCurrency, formatDate, html, icon, raw, toast }
 
 initPage();
 
-const HERO_KIT = { primary: '#FFFFFF', secondary: '#C9A227', label: 'Áo đấu sân nhà mùa giải 2026/27' };
-$('[data-hero-jersey]').innerHTML = jerseySvg(HERO_KIT);
+// Áo ở hero: ảnh đã tách nền trong /assets/img/hero/<slug đội>.webp; tên, giá, link lấy từ sản phẩm sân nhà nổi bật
+const HERO_TEAMS = ['real-madrid', 'barcelona', 'arsenal', 'manchester-united', 'manchester-city', 'bayern-munich'];
+const HERO_INTERVAL = 4500;
 
 const loadSafely = async (path, query) => {
   try {
@@ -17,6 +18,8 @@ const loadSafely = async (path, query) => {
     return null;
   }
 };
+
+loadSafely('/products', { featured: 'true', type: 'san-nha', sort: 'newest', limit: 48 }).then((list) => renderHero(list ?? []));
 
 // Danh sách sản phẩm tải riêng để hiện skeleton trong lúc chờ
 renderProducts('[data-new-season]', { featured: 'true', sort: 'newest', limit: 4 });
@@ -41,6 +44,58 @@ renderMatchday(promotions ?? []);
 renderCustomizer(showcase);
 renderVouchers(vouchers ?? []);
 renderNews(news ?? []);
+
+function renderHero(products) {
+  const slides = HERO_TEAMS.map((team) => ({ team, product: products.find((p) => p.team?.slug === team) })).filter((s) => s.product);
+  if (!slides.length) return; // giữ ảnh tĩnh có sẵn trong HTML
+
+  const stage = $('[data-hero]');
+  const link = $('[data-hero-jersey]');
+  const dots = $('[data-hero-dots]');
+  link.innerHTML = slides
+    .map(({ team, product }, i) => html`<img class="${i === 0 ? 'is-active' : ''}" src="/assets/img/hero/${team}.webp" alt="${product.name}">`)
+    .join('');
+  dots.innerHTML = slides
+    .map(({ product }, i) => html`<button type="button" class="hero-dot" data-slide="${i}" aria-label="Xem ${product.name}">${raw(crest(product.team))}</button>`)
+    .join('');
+
+  let current = 0;
+  const show = (index) => {
+    current = index;
+    const { product } = slides[index];
+    link.href = `/product.html?slug=${encodeURIComponent(product.slug)}`;
+    $('[data-hero-tag]').textContent = `${product.team.name} · ${formatCurrency(product.price)}`;
+    $('[data-hero-season]').textContent = product.season?.replace('/', ' / ') ?? '';
+    $$('img', link).forEach((img, i) => {
+      img.classList.toggle('is-active', i === index);
+      img.setAttribute('aria-hidden', String(i !== index));
+    });
+    $$('.hero-dot', dots).forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
+  };
+  show(0);
+  if (slides.length < 2) return;
+
+  // Tự chuyển áo: tạm dừng khi rê chuột / focus, dừng hẳn khi khách tự chọn hoặc máy bật giảm chuyển động
+  let timer = null;
+  let manual = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stop = () => clearInterval(timer);
+  const start = () => {
+    stop();
+    if (!manual) timer = setInterval(() => show((current + 1) % slides.length), HERO_INTERVAL);
+  };
+  stage.addEventListener('pointerenter', stop);
+  stage.addEventListener('pointerleave', start);
+  stage.addEventListener('focusin', stop);
+  stage.addEventListener('focusout', start);
+  dots.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-slide]');
+    if (!dot) return;
+    manual = true;
+    stop();
+    show(Number(dot.dataset.slide));
+  });
+  start();
+}
 
 async function renderProducts(selector, query) {
   const grid = $(selector);

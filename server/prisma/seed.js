@@ -318,7 +318,7 @@ const KITS = [
   ['clothes/20.jpg', 'manchester-city', 'san-khach', 'Xanh navy', 850000, null, 'Puma'],
   ['clothes/8.jpg', 'manchester-city', 'mau-thu-ba', 'Đỏ đô', 850000, null, 'Puma'],
   ['clothes/14.jpg', 'manchester-city', 'phien-ban-ky-niem', 'Nâu', 950000, null, 'Puma'],
-  ['clothes/3.jpg', 'liverpool', 'san-nha', 'Đỏ', 850000, null, 'Nike', true],
+  ['clothes/3.jpg', 'liverpool', 'san-nha', 'Đỏ', 850000, null, 'Adidas', true],
   ['clothes/9.jpg', 'liverpool', 'san-khach', 'Kem', 850000, null, 'Adidas'],
   ['clothes/16.jpg', 'liverpool', 'thu-mon', 'Xanh lá', 890000, null, 'Adidas'],
   ['clothes/5.jpg', 'arsenal', 'san-nha', 'Đỏ', 850000, null, 'Adidas', true],
