@@ -1,0 +1,9 @@
+# Chỉ client/ và server/ cần cho image
+*
+!client
+!server
+**/node_modules
+**/.env
+**/*.log
+server/uploads/*
+server/coverage

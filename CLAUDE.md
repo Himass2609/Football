@@ -279,6 +279,7 @@ npm run db:seed                   # dữ liệu mẫu (chạy lại nhiều lầ
 npm run dev                       # nodemon → http://localhost:3000 (phục vụ cả /client và /api)
 ```
 
+- **Docker**: `docker compose up --build` ở gốc repo → web `localhost:3000`, SQL Server `127.0.0.1,14333`. `server/scripts/docker-start.js` tự migrate và chỉ seed khi DB chưa có đơn hàng.
 - DB dev: SQL Server Express `localhost:1433`, database `JerseyShop` (+ `JerseyShop_shadow` cho migrate), login riêng `jersey_app`.
 - SMTP để trống → mã OTP quên mật khẩu được **in ra console** server.
 - Tài khoản seed: `admin@jersey.vn / Admin@123`, `customer@jersey.vn / Customer@123` (chỉ dùng dev; trang đăng nhập có nút điền nhanh).

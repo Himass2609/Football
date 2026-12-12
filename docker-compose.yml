@@ -1,0 +1,57 @@
+# Chạy toàn bộ website: docker compose up --build  →  http://localhost:3000
+# Giá trị mặc định chỉ dùng trên máy cá nhân; muốn đổi thì tạo file .env cạnh file này.
+name: jersey
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:-Jersey2026Dev}
+    ports:
+      # 14333 để không đụng SQL Server cài sẵn trên máy (1433)
+      - "127.0.0.1:${DB_PORT:-14333}:1433"
+    volumes:
+      - db-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -b -Q 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # Chạy một lần rồi thoát: tạo database nếu chưa có
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:-Jersey2026Dev}
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - /opt/mssql-tools18/bin/sqlcmd -C -S db -U sa -P "$$MSSQL_SA_PASSWORD" -b -Q "IF DB_ID(N'JerseyShop') IS NULL CREATE DATABASE JerseyShop"
+
+  app:
+    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      APP_URL: http://localhost:${APP_PORT:-3000}
+      DATABASE_URL: "sqlserver://db:1433;database=JerseyShop;user=sa;password={${DB_PASSWORD:-Jersey2026Dev}};encrypt=true;trustServerCertificate=true"
+      SHADOW_DATABASE_URL: "sqlserver://db:1433;database=JerseyShop_shadow;user=sa;password={${DB_PASSWORD:-Jersey2026Dev}};encrypt=true;trustServerCertificate=true"
+      JWT_SECRET: ${JWT_SECRET:-chi-dung-tren-may-ca-nhan-hay-doi-khi-trien-khai}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      # Ảnh sản phẩm thật (không commit); thiếu thì giao diện dùng áo SVG
+      - ./image:/app/image:ro
+      - uploads:/app/server/uploads
+
+volumes:
+  db-data:
+  uploads:
