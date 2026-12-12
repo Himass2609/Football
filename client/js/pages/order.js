@@ -2,7 +2,7 @@ import { api } from '../api.js';
 import { requireAuth } from '../auth.js';
 import { initPage } from '../layout.js';
 import { PAYMENT_METHOD, orderTimeline, paymentPill, statusPill } from '../order-ui.js';
-import { $, emptyState, formatCurrency, formatDateTime, getParam, html, icon, raw, setLoading, toast } from '../ui.js';
+import { $, confirmDialog, emptyState, formatCurrency, formatDateTime, getParam, html, icon, raw, setLoading, toast } from '../ui.js';
 
 initPage();
 
@@ -37,6 +37,26 @@ function sandboxCard() {
     </div>`;
 }
 
+const stars = (n) => `<span class="stars" role="img" aria-label="${n} sao">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= n ? '' : 'off'}">${icon('star', 14)}</span>`).join('')}</span>`;
+
+// Cùng sản phẩm mua nhiều size/màu chỉ có một đánh giá → hiện ở dòng đầu tiên
+const firstLineOf = (productId) => order.items.findIndex((i) => i.productId === productId);
+
+function reviewBlock({ productId, productName, review }) {
+  return html`<div class="order-review">
+    <div class="order-review-head">
+      <span class="cell-sub">Đánh giá của bạn</span>${raw(stars(review.rating))}
+      ${review.isHidden ? raw('<span class="pill pill-gray">Đang bị ẩn</span>') : ''}
+    </div>
+    ${review.content ? raw(html`<p class="order-review-content">${review.content}</p>`) : ''}
+    ${review.isHidden ? raw('<p class="cell-sub">Cửa hàng đã ẩn đánh giá này. Bạn có thể sửa nội dung để được xem xét lại.</p>') : ''}
+    <div class="order-review-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-review="${productId}" aria-label="Sửa đánh giá ${productName}">${raw(icon('pencil', 14))}Sửa</button>
+      ${review.isHidden ? '' : raw(html`<button type="button" class="btn btn-ghost btn-sm" data-review-delete="${productId}" aria-label="Xóa đánh giá ${productName}">${raw(icon('trash', 14))}Xóa</button>`)}
+    </div>
+  </div>`;
+}
+
 function render() {
   $('[data-crumb]').textContent = order.orderCode;
   document.title = `Đơn ${order.orderCode} — JERSEY`;
@@ -65,7 +85,7 @@ function render() {
     <div class="checkout-layout">
       <div class="card"><div class="card-body">
         <h2 class="summary-title">Sản phẩm</h2>
-        <div class="mt-2">${order.items.map((item) =>
+        <div class="mt-2">${order.items.map((item, index) =>
           raw(html`<div class="order-line">
             <a class="cart-thumb" href="/product.html?slug=${item.productSlug}">${item.imageUrl ? raw(html`<img src="${item.imageUrl}" alt="${item.productName}">`) : raw(icon('shirt', 24))}</a>
             <div>
@@ -76,11 +96,12 @@ function render() {
             <div class="order-line-end">
               <b>${formatCurrency(item.lineTotal)}</b>
               ${order.canReview
-                ? item.reviewed
-                  ? raw(`<span class="pill pill-green">Đã đánh giá</span>`)
+                ? item.review
+                  ? raw('<span class="pill pill-green">Đã đánh giá</span>')
                   : raw(html`<button type="button" class="btn btn-outline btn-sm" data-review="${item.productId}">${raw(icon('star', 14))}Đánh giá</button>`)
                 : ''}
             </div>
+            ${item.review && firstLineOf(item.productId) === index ? raw(reviewBlock(item)) : ''}
           </div>`),
         )}</div>
         <div class="info-grid mt-5">
@@ -164,37 +185,60 @@ function openCancel() {
   });
 }
 
+async function reloadOrder() {
+  order = (await api.get(`/orders/${order.orderCode}`)).data;
+  render();
+}
+
+// Viết mới hoặc sửa đánh giá đã có
 function openReview(productId) {
   const item = order.items.find((i) => i.productId === productId);
+  const { review } = item;
   formDialog({
-    title: 'Đánh giá sản phẩm',
-    submitText: 'Gửi đánh giá',
+    title: review ? 'Sửa đánh giá' : 'Đánh giá sản phẩm',
+    submitText: review ? 'Lưu thay đổi' : 'Gửi đánh giá',
     body: html`<p class="fw-semibold">${item.productName}</p><p class="cell-sub mb-3">Size ${item.sizeName} · ${item.colorName}</p>
       <fieldset class="field"><legend class="label">Chất lượng sản phẩm</legend>
         <div class="star-input">${[5, 4, 3, 2, 1].map((n) =>
-          raw(html`<input type="radio" name="rating" id="star-${n}" value="${n}" ${n === 5 ? raw('checked') : ''}><label for="star-${n}" title="${n} sao">${raw(icon('star', 28))}</label>`),
+          raw(html`<input type="radio" name="rating" id="star-${n}" value="${n}" ${n === (review?.rating ?? 5) ? raw('checked') : ''}><label for="star-${n}" title="${n} sao">${raw(icon('star', 28))}</label>`),
         )}</div>
       </fieldset>
       <label class="field mt-3"><span class="label">Nhận xét</span>
-        <textarea class="textarea" name="content" rows="4" maxlength="1000" placeholder="Chất vải, form áo, giao hàng..."></textarea></label>`,
+        <textarea class="textarea" name="content" rows="4" maxlength="1000" placeholder="Chất vải, form áo, giao hàng...">${review?.content ?? ''}</textarea></label>`,
     onSubmit: async (form) => {
-      await api.post('/reviews', {
-        orderId: order.id,
-        productId,
-        rating: Number(form.elements.rating.value),
-        content: form.elements.content.value.trim() || null,
-      });
-      toast('Cảm ơn bạn đã đánh giá!', 'success');
-      order = (await api.get(`/orders/${order.orderCode}`)).data;
-      render();
+      const payload = { rating: Number(form.elements.rating.value), content: form.elements.content.value.trim() || null };
+      if (review) await api.put(`/reviews/${review.id}`, payload);
+      else await api.post('/reviews', { orderId: order.id, productId, ...payload });
+      toast(review ? 'Đã cập nhật đánh giá' : 'Cảm ơn bạn đã đánh giá!', 'success');
+      await reloadOrder();
     },
   });
+}
+
+async function deleteReview(productId) {
+  const item = order.items.find((i) => i.productId === productId);
+  const agreed = await confirmDialog({
+    title: 'Xóa đánh giá',
+    message: `Xóa đánh giá của bạn cho "${item.productName}"? Bạn có thể viết đánh giá mới sau.`,
+    confirmText: 'Xóa',
+    danger: true,
+  });
+  if (!agreed) return;
+  try {
+    await api.delete(`/reviews/${item.review.id}`);
+    toast('Đã xóa đánh giá', 'success');
+    await reloadOrder();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
 }
 
 root.addEventListener('click', async (e) => {
   if (e.target.closest('[data-cancel]')) return openCancel();
   const review = e.target.closest('[data-review]');
   if (review) return openReview(Number(review.dataset.review));
+  const removeReview = e.target.closest('[data-review-delete]');
+  if (removeReview) return deleteReview(Number(removeReview.dataset.reviewDelete));
   const pay = e.target.closest('[data-pay]');
   if (pay) {
     setLoading(pay, true);

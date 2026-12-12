@@ -18,6 +18,7 @@ import {
   placeOrderSchema,
   updateAddressSchema,
   updateCartItemSchema,
+  updateReviewSchema,
 } from '../validators/order.validator.js';
 
 // Mọi chức năng mua hàng cần hồ sơ khách hàng (Customer)
@@ -60,4 +61,9 @@ orders.post('/:code/pay', validate({ params: orderCodeParam, body: payOrderSchem
 customerRouter.use('/orders', orders);
 
 // Đánh giá
-customerRouter.post('/reviews', guard(P.REVIEW_WRITE), validate({ body: createReviewSchema }), reviewController.create);
+const reviews = Router();
+reviews.use(guard(P.REVIEW_WRITE));
+reviews.post('/', validate({ body: createReviewSchema }), reviewController.create);
+reviews.put('/:id', validate({ params: idParam, body: updateReviewSchema }), reviewController.update);
+reviews.delete('/:id', validate({ params: idParam }), reviewController.remove);
+customerRouter.use('/reviews', reviews);

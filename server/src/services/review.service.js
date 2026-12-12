@@ -18,6 +18,13 @@ const reviewer = (fullName) => {
   return parts.length === 1 ? parts[0] : `${parts[0]} ${parts.slice(1).map((p) => `${p[0]}.`).join(' ')}`;
 };
 
+// Đánh giá của người khác cũng trả 404 để không lộ id nào tồn tại
+async function findOwned(customerId, id) {
+  const review = await prisma.review.findFirst({ where: { id, customerId } });
+  if (!review) throw ApiError.notFound('Không tìm thấy đánh giá');
+  return review;
+}
+
 export const reviewService = {
   // CLAUDE.md 5.9: chỉ đánh giá khi đơn chứa sản phẩm ở trạng thái DELIVERED; mỗi sản phẩm/đơn 1 lần
   async create(customerId, { orderId, productId, rating, content }) {
@@ -35,6 +42,26 @@ export const reviewService = {
       const review = await tx.review.create({ data: { customerId, productId, orderId, rating, content: content ?? null } });
       await refreshProductRating(productId, tx);
       return review;
+    });
+  },
+
+  // Sửa không đổi trạng thái ẩn: đánh giá bị cửa hàng ẩn vẫn ẩn cho đến khi admin duyệt lại
+  async update(customerId, id, { rating, content }) {
+    const review = await findOwned(customerId, id);
+    return prisma.$transaction(async (tx) => {
+      const updated = await tx.review.update({ where: { id }, data: { rating, content: content ?? null } });
+      await refreshProductRating(review.productId, tx);
+      return updated;
+    });
+  },
+
+  // Đánh giá bị ẩn không xóa được, nếu không khách xóa rồi viết lại sẽ lách được kiểm duyệt
+  async remove(customerId, id) {
+    const review = await findOwned(customerId, id);
+    await prisma.$transaction(async (tx) => {
+      const { count } = await tx.review.deleteMany({ where: { id, customerId, isHidden: false } });
+      if (!count) throw ApiError.unprocessable('Đánh giá đang bị cửa hàng ẩn nên không thể xóa', 'REVIEW_HIDDEN');
+      await refreshProductRating(review.productId, tx);
     });
   },
 

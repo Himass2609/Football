@@ -45,6 +45,11 @@ export const orderController = {
 
 export const reviewController = {
   create: async (req, res) => created(res, await reviewService.create(customerId(req), req.valid.body)),
+  update: async (req, res) => ok(res, await reviewService.update(customerId(req), req.valid.params.id, req.valid.body)),
+  remove: async (req, res) => {
+    await reviewService.remove(customerId(req), req.valid.params.id);
+    noContent(res);
+  },
   listForProduct: async (req, res) => {
     const { items, meta } = await reviewService.listForProduct(req.valid.params.slug, req.valid.query);
     ok(res, items, meta);

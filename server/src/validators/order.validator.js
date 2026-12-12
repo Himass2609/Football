@@ -64,6 +64,7 @@ export const createReviewSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5),
   content: optionalText(1000),
 });
+export const updateReviewSchema = createReviewSchema.pick({ rating: true, content: true });
 export const productReviewQuery = z.object({
   page: z.coerce.number().int().min(1).optional(),
   limit: z.coerce.number().int().min(1).max(20).optional(),

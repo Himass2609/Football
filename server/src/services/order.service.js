@@ -114,7 +114,7 @@ const toSummary = (o) => ({
   previews: o.details.slice(0, 3).map((d) => ({ imageUrl: d.imageUrl, productName: d.productName })),
 });
 
-const toDetail = (o, reviewed = new Set()) => ({
+const toDetail = (o, reviews = new Map()) => ({
   ...toSummary(o),
   subtotal: o.subtotal,
   discountAmount: o.discountAmount,
@@ -138,7 +138,7 @@ const toDetail = (o, reviewed = new Set()) => ({
     unitPrice: d.unitPrice,
     quantity: d.quantity,
     lineTotal: d.lineTotal,
-    reviewed: reviewed.has(d.productId),
+    review: reviews.get(d.productId) ?? null,
   })),
   history: o.history,
   payments: o.payments,
@@ -244,7 +244,7 @@ export const orderService = {
   async getForCustomer(customerId, orderCode) {
     const order = await orderRepository.findDetail({ orderCode, customerId });
     if (!order) throw ApiError.notFound('Không tìm thấy đơn hàng');
-    return toDetail(order, await orderRepository.reviewedKeys(order.id));
+    return toDetail(order, await orderRepository.reviewsByProduct(order.id));
   },
 
   // Khách chỉ hủy được khi PENDING (CLAUDE.md 5.6)

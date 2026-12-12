@@ -455,6 +455,31 @@
   gap: var(--sp-2);
 }
 
+.order-review {
+  grid-column: 2 / -1;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface-2);
+}
+
+.order-review-head,
+.order-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.order-review-content {
+  margin-top: var(--sp-2);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.order-review-actions {
+  margin: var(--sp-2) 0 0 calc(var(--sp-3) * -1);
+}
+
 .star-input {
   display: flex;
   flex-direction: row-reverse;

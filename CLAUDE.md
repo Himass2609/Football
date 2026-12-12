@@ -152,7 +152,7 @@ Bảng trong docx là bản nháp; triển khai theo mô hình đã chuẩn hóa
    Hủy đơn → hoàn lại tồn kho + hoàn lượt dùng voucher.
 7. **Thanh toán**: COD → Payment `PENDING` đến khi DELIVERED. ONLINE (mô phỏng/sandbox) → thất bại thì giữ Order + Payment `FAILED`, cho phép thanh toán lại.
 8. **Voucher** hợp lệ khi: đang active, trong thời gian hiệu lực, `usedCount < usageLimit`, `subtotal ≥ minOrderValue`, đúng scope; giảm % bị chặn bởi `maxDiscount`; `discount ≤ subtotal`.
-9. **Review**: chỉ khi đơn chứa sản phẩm đó ở trạng thái DELIVERED; mỗi sản phẩm/đơn đánh giá 1 lần.
+9. **Review**: chỉ khi đơn chứa sản phẩm đó ở trạng thái DELIVERED; mỗi sản phẩm/đơn đánh giá 1 lần. Khách sửa/xóa được đánh giá của mình (`PUT|DELETE /api/reviews/:id`); đánh giá bị admin ẩn thì sửa được (vẫn ẩn) nhưng không xóa được.
 10. **Xóa mềm** (`deletedAt`/`status`) cho Product, Category, User đang được tham chiếu. Category còn sản phẩm → không xóa cứng.
 11. **Order code**: `JS` + `yyMMdd` + 4 ký tự ngẫu nhiên (vd `JS261029A7K2`).
 12. Tiền tệ VNĐ, lưu `DECIMAL(12,0)`; hiển thị `450.000₫` qua `Intl.NumberFormat('vi-VN')`.

@@ -32,6 +32,12 @@ export const orderRepository = {
   countVoucherUses: (customerId, voucherId, tx = prisma) =>
     tx.order.count({ where: { customerId, voucherId, status: { not: 'CANCELLED' } } }),
 
-  reviewedKeys: async (orderId) =>
-    new Set((await prisma.review.findMany({ where: { orderId }, select: { productId: true } })).map((r) => r.productId)),
+  // Map productId → đánh giá của khách cho đơn này
+  reviewsByProduct: async (orderId) => {
+    const reviews = await prisma.review.findMany({
+      where: { orderId },
+      select: { id: true, productId: true, rating: true, content: true, isHidden: true },
+    });
+    return new Map(reviews.map(({ productId, ...review }) => [productId, review]));
+  },
 };
