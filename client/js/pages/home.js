@@ -9,6 +9,7 @@ initPage();
 
 // Áo ở hero: ảnh đã tách nền trong /assets/img/hero/<slug đội>.webp; tên, giá, link lấy từ sản phẩm sân nhà nổi bật
 const HERO_TEAMS = ['real-madrid', 'barcelona', 'arsenal', 'manchester-united', 'manchester-city', 'bayern-munich'];
+const CATEGORY_IMAGES = ['ao-dau-cau-lac-bo', 'ao-doi-tuyen-quoc-gia', 'ao-retro', 'do-tap-luyen', 'quan-bong-da'];
 const HERO_INTERVAL = 4500;
 
 const loadSafely = async (path, query) => {
@@ -165,9 +166,12 @@ function renderCategories(list, allTeams) {
   grid.innerHTML = top
     .map((category, i) => {
       const team = palette[(i * 3 + 1) % palette.length];
+      const art = CATEGORY_IMAGES.includes(category.slug)
+        ? html`<img class="cat-tile-img" src="/assets/img/category/${category.slug}.webp" alt="" loading="lazy">`
+        : teamJersey(team, { label: category.name });
       return html`
         <a class="cat-tile" href="/products.html?category=${category.slug}">
-          ${raw(teamJersey(team, { label: category.name }))}
+          ${raw(art)}
           <span class="cat-tile-label">${category.name}${raw(icon('arrow-right', 18))}</span>
         </a>`;
     })
