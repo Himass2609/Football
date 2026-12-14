@@ -1,0 +1,7 @@
+# Chạy bản đã được CI/CD kiểm tra và đóng gói sẵn trên GitHub, không build lại trên máy:
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+services:
+  app:
+    image: ghcr.io/himass2609/football:${APP_VERSION:-latest}
+    pull_policy: always
+    build: !reset null

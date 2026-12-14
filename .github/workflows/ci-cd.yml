@@ -1,0 +1,89 @@
+# CI: mỗi lần push / mở pull request → kiểm tra code, rồi chạy thử cả website trong Docker.
+# CD: khi code vào main và CI đạt → đóng gói thành image, đưa lên GitHub Container Registry.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Push tiếp vào cùng một PR thì bỏ lượt đang chạy; trên main thì luôn chạy hết
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Kiểm tra code & unit test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    env:
+      # Giá trị giả: bước này không kết nối database
+      DATABASE_URL: sqlserver://localhost:1433;database=ci;user=ci;password=ci
+      SHADOW_DATABASE_URL: sqlserver://localhost:1433;database=ci_shadow;user=ci;password=ci
+      JWT_SECRET: chi-dung-cho-ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Cài thư viện
+        run: npm ci
+      - name: Kiểm tra cú pháp và đường dẫn import
+        run: npm run check
+      - name: Kiểm tra schema database
+        run: npx prisma validate
+      - name: Tạo Prisma Client
+        run: npx prisma generate
+      - name: Unit test
+        run: npm run test --if-present
+
+  docker:
+    name: Chạy thử website trong Docker
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build và khởi động (SQL Server + web + dữ liệu mẫu)
+        run: docker compose up --build --detach --wait --wait-timeout 900 app
+      - name: Gọi thử website
+        run: node server/scripts/smoke-test.js
+      - name: In log khi có lỗi
+        if: failure()
+        run: docker compose logs --tail 200
+
+  publish:
+    name: Đóng gói & phát hành
+    needs: docker
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Đăng nhập GitHub Container Registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Build và đẩy image
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
+          docker push --all-tags "$IMAGE"
+          echo "Đã phát hành \`$IMAGE:latest\` (phiên bản \`$GITHUB_SHA\`)" >> "$GITHUB_STEP_SUMMARY"

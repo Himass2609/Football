@@ -33,6 +33,28 @@ Mở http://localhost:3000. Lần đầu mất vài phút để tải image, t�
 - Xem database bằng SSMS: server `127.0.0.1,14333`, tài khoản `sa`, mật khẩu `Jersey2026Dev`.
 - Mật khẩu mặc định chỉ dùng trên máy cá nhân. Khi triển khai thật phải đặt `DB_PASSWORD` và `JWT_SECRET` trong `.env`.
 
+## CI/CD
+
+[![CI/CD](https://github.com/Himass2609/Football/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Himass2609/Football/actions/workflows/ci-cd.yml)
+
+GitHub Actions tự chạy theo [.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml):
+
+| Bước | Khi nào chạy | Làm gì |
+|---|---|---|
+| Kiểm tra code & unit test | Mở pull request, push vào `main` | Cú pháp JS, đường dẫn import, schema Prisma, `npm test` (khi đã có) |
+| Chạy thử website trong Docker | Sau khi bước trên đạt | Dựng SQL Server + web + dữ liệu mẫu, gọi thử trang chủ, API, đăng nhập và phân quyền |
+| Đóng gói & phát hành | Chỉ trên `main`, khi hai bước trên đạt | Đẩy image lên `ghcr.io/himass2609/football` |
+
+Tự kiểm tra trước khi push (trong thư mục `server`): `npm run check`; khi web đang chạy: `npm run smoke`.
+
+Chạy bản đã phát hành mà không cần build:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+```
+
+Quay về một phiên bản cũ: đặt `APP_VERSION=<mã commit đầy đủ>` trong `.env` rồi chạy lại lệnh trên.
+
 ## Chạy không dùng Docker
 
 Cần Node.js 20 trở lên và SQL Server (bật TCP/IP cổng 1433).
