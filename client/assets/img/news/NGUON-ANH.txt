@@ -1,0 +1,8 @@
+doi-tuyen-viet-nam-ao-do.webp
+  Vietnam celebrating 2024 ASEAN Championship title, tác giả: Sao Thể Thao
+  Giấy phép: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  Nguồn: https://commons.wikimedia.org/wiki/File:Vietnam_celebrating_2024_ASEAN_Championship_title.png
+  Đã cắt khung và phóng to.
+
+bo-suu-tap-2026-27.webp, chon-size-ao-dau.webp
+  Ghép từ ảnh áo đã tách nền trong client/assets/img/hero (ảnh gốc: Unisport).

@@ -259,6 +259,7 @@ async function seedNews() {
       title: 'Cách chọn size áo đấu chuẩn cho người Việt',
       summary: 'Áo bản Player ôm hơn bản Fan — đây là bảng quy đổi và vài mẹo đo nhanh tại nhà.',
       category: 'Hướng dẫn chọn size',
+      image: 'chon-size-ao-dau.webp',
       content:
         'Áo đấu thường có hai phiên bản: bản Fan (Replica) có form rộng, chất vải dày hơn và bản Player (Authentic) ôm sát, nhẹ, thoáng khí.\n\nĐể chọn đúng size, hãy đo vòng ngực tại điểm rộng nhất và chiều dài từ vai xuống hông. Với người cao 1m60–1m70, nặng 55–65kg, size M bản Fan thường vừa vặn.\n\nNếu bạn phân vân giữa hai size, hãy chọn size lớn hơn với bản Player và size nhỏ hơn với bản Fan. Bảng size chi tiết luôn có ở trang từng sản phẩm.',
     },
@@ -266,6 +267,7 @@ async function seedNews() {
       title: 'Bộ sưu tập áo đấu mùa giải 2026/27 đã cập bến',
       summary: 'Những mẫu áo sân nhà, sân khách mới nhất của các CLB hàng đầu châu Âu đã có mặt tại JERSEY.',
       category: 'Bộ sưu tập mới',
+      image: 'bo-suu-tap-2026-27.webp',
       content:
         'Mùa giải mới mang đến loạt thiết kế ấn tượng: họa tiết dệt chìm tinh tế, cổ áo cách điệu và chất liệu tái chế thân thiện môi trường.\n\nTất cả sản phẩm tại JERSEY đều là hàng chính hãng, có tem và mã kiểm tra. Đặt trước ngay hôm nay để nhận ưu đãi in tên, số miễn phí.',
     },
@@ -273,6 +275,7 @@ async function seedNews() {
       title: 'Hành trình 30 năm của chiếc áo đỏ',
       summary: 'Nhìn lại những thiết kế áo đấu đáng nhớ nhất của đội tuyển Việt Nam qua từng thời kỳ.',
       category: 'Câu chuyện áo đấu',
+      image: 'doi-tuyen-viet-nam-ao-do.webp',
       content:
         'Từ những chiếc áo cotton đơn giản thập niên 90 đến thiết kế hiện đại với công nghệ thấm hút mồ hôi, chiếc áo đỏ luôn là niềm tự hào của người hâm mộ.\n\nMỗi phiên bản đều gắn với một kỷ niệm: chức vô địch AFF Cup, hành trình Thường Châu tuyết trắng hay những đêm cuồng nhiệt trên sân Mỹ Đình.',
     },
@@ -287,6 +290,7 @@ async function seedNews() {
         slug,
         summary: post.summary,
         content: post.content,
+        thumbnailUrl: `/assets/img/news/${post.image}`,
         status: 'PUBLISHED',
         publishedAt: days(-(index * 3 + 1)),
         authorId: admin.id,
