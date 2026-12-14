@@ -372,7 +372,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--c-ink);
+  background: radial-gradient(circle at 50% 42%, var(--c-subtle) 0%, var(--c-ink-3) 45%, var(--c-ink) 78%);
   isolation: isolate;
 }
 
@@ -387,6 +387,21 @@
 
 .cat-tile:hover .jersey-svg {
   transform: translateX(-50%) rotate(0) scale(1.06);
+}
+
+.cat-tile-img {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  width: 80%;
+  height: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(11, 18, 32, .45));
+  transition: transform 500ms var(--ease);
+}
+
+.cat-tile:hover .cat-tile-img {
+  transform: scale(1.06);
 }
 
 .cat-tile::after {
