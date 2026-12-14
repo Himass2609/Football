@@ -1,5 +1,7 @@
 /* Design tokens — nguồn duy nhất cho màu, chữ, khoảng cách. Không hard-code giá trị ở nơi khác. */
 :root {
+  /* Web chỉ có giao diện sáng: không cho trình duyệt tự ép sang nền tối */
+  color-scheme: only light;
   /* Màu */
   --c-ink: #0B1220;
   --c-ink-2: #1A2233;
