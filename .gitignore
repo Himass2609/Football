@@ -16,3 +16,4 @@ sodo/image/
 # File khóa / bản sao lưu tự động của Visual Paradigm
 *.vpp.lck
 *.vpp.bak_*
+coverage/
