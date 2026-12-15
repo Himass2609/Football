@@ -15,6 +15,12 @@ RUN npm ci && npx prisma generate && npx prisma version
 
 COPY server/ ./
 COPY client/ /app/client/
+# Ảnh sản phẩm có sẵn: đóng gói kèm để chạy được trên cloud (docker compose vẫn gắn đè thư mục trên máy)
+COPY image/ /app/image/
+
+# Mã commit của bản đóng gói, hiện ở /api/health để CD biết cloud đã chạy đúng bản mới chưa
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
 
 # Không chạy bằng root; uploads là nơi duy nhất app ghi file
 RUN mkdir -p uploads && chown -R node:node uploads
