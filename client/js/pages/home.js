@@ -10,6 +10,12 @@ initPage();
 // Áo ở hero: ảnh đã tách nền trong /assets/img/hero/<slug đội>.webp; tên, giá, link lấy từ sản phẩm sân nhà nổi bật
 const HERO_TEAMS = ['real-madrid', 'barcelona', 'arsenal', 'manchester-united', 'manchester-city', 'bayern-munich'];
 const CATEGORY_IMAGES = ['ao-dau-cau-lac-bo', 'ao-doi-tuyen-quoc-gia', 'ao-retro', 'do-tap-luyen', 'quan-bong-da'];
+const TEAM_KITS = [
+  'manchester-united', 'manchester-city', 'liverpool', 'arsenal', 'chelsea', 'tottenham-hotspur',
+  'real-madrid', 'barcelona', 'atletico-madrid', 'juventus', 'ac-milan', 'inter-milan',
+  'napoli', 'bayern-munich', 'borussia-dortmund', 'paris-saint-germain',
+];
+
 const HERO_INTERVAL = 4500;
 
 const loadSafely = async (path, query) => {
@@ -118,7 +124,12 @@ function renderTeams(list) {
       (team) => html`
         <a class="team-card" href="/products.html?team=${team.slug}">
           <div class="jersey-box">
-            ${raw(teamJersey(team))}
+            ${raw(
+              TEAM_KITS.includes(team.slug)
+                ? html`<img class="team-kit" src="/assets/img/kits/${team.slug}.webp" alt="" loading="lazy">`
+                : teamJersey(team),
+            )}
+
             <span class="team-crest" aria-hidden="true">${raw(crest(team))}</span>
           </div>
           <span class="team-name">${team.name}</span>
