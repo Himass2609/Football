@@ -1,6 +1,9 @@
 // Gọi thử website đang chạy: trang chủ, dữ liệu, đăng nhập và phân quyền. Chỉ đọc, không tạo dữ liệu.
 // Chạy: npm run smoke   (đổi địa chỉ bằng biến BASE_URL)
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3000';
+// Mặc định là tài khoản mẫu; web công khai đã đổi mật khẩu thì truyền qua biến môi trường
+const ADMIN_PASSWORD = process.env.SMOKE_ADMIN_PASSWORD || 'Admin@123';
+const CUSTOMER_PASSWORD = process.env.SMOKE_CUSTOMER_PASSWORD || 'Customer@123';
 
 async function request(path, { token, body } = {}) {
   const res = await fetch(BASE_URL + path, {
@@ -37,9 +40,9 @@ const checks = {
     expect((await request('/api/auth/login', { body: { email: 'admin@jersey.vn', password: 'Sai@12345' } })).status, 401),
   'Khách vãng lai không vào được API quản trị': async () => expect((await request(ADMIN_API)).status, 401),
   'Khách hàng không vào được API quản trị': async () =>
-    expect((await request(ADMIN_API, { token: await login('customer@jersey.vn', 'Customer@123') })).status, 403),
+    expect((await request(ADMIN_API, { token: await login('customer@jersey.vn', CUSTOMER_PASSWORD) })).status, 403),
   'Quản trị viên vào được API quản trị': async () =>
-    expect((await request(ADMIN_API, { token: await login('admin@jersey.vn', 'Admin@123') })).status, 200),
+    expect((await request(ADMIN_API, { token: await login('admin@jersey.vn', ADMIN_PASSWORD) })).status, 200),
 };
 
 let failed = 0;

@@ -36,7 +36,9 @@ app.use(cors({ origin: env.isDev ? true : env.appUrl }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan(env.isDev ? 'dev' : 'combined'));
 
-app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok', time: new Date() } }));
+app.get('/api/health', (_req, res) =>
+  res.json({ success: true, data: { status: 'ok', version: process.env.APP_VERSION ?? 'dev', time: new Date() } }),
+);
 app.use('/api/auth', authRouter);
 app.use('/api/account', accountRouter);
 app.use('/api/admin', adminRouter);

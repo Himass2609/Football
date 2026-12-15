@@ -1,5 +1,6 @@
 # CI: mỗi lần push / mở pull request → kiểm tra code, rồi chạy thử cả website trong Docker.
-# CD: khi code vào main và CI đạt → đóng gói thành image, đưa lên GitHub Container Registry.
+# CD: khi code vào main và CI đạt → đóng gói thành image, đưa lên GitHub Container Registry,
+#     rồi triển khai đúng bản đó lên Render (chỉ chạy khi đã cấu hình RENDER_URL + RENDER_DEPLOY_HOOK).
 name: CI/CD
 
 on:
@@ -84,6 +85,49 @@ jobs:
           docker build \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --build-arg "APP_VERSION=$GITHUB_SHA" \
             --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
           docker push --all-tags "$IMAGE"
           echo "Đã phát hành \`$IMAGE:latest\` (phiên bản \`$GITHUB_SHA\`)" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Triển khai lên Render
+    needs: publish
+    # Variable RENDER_URL và secret RENDER_DEPLOY_HOOK đặt ở Settings → Secrets and variables → Actions
+    if: vars.RENDER_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: ${{ vars.RENDER_URL }}
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - name: Yêu cầu Render chạy bản vừa đóng gói
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          curl --fail --silent --show-error --output /dev/null -X POST "$HOOK&imgURL=$(jq -rn --arg v "$IMAGE" '$v|@uri')"
+      - name: Đợi website chạy đúng bản mới
+        env:
+          URL: ${{ vars.RENDER_URL }}
+        run: |
+          for i in $(seq 1 80); do
+            VERSION=$(curl --silent --max-time 30 "$URL/api/health" | jq -r '.data.version // empty' 2>/dev/null || true)
+            if [ "$VERSION" = "$GITHUB_SHA" ]; then echo "Đang chạy bản $VERSION"; exit 0; fi
+            echo "Chưa xong (đang chạy: ${VERSION:-chưa phản hồi}), đợi thêm..."
+            sleep 15
+          done
+          echo "::error::Sau 20 phút website vẫn chưa chạy bản $GITHUB_SHA"
+          exit 1
+      - name: Gọi thử website trên Internet
+        env:
+          BASE_URL: ${{ vars.RENDER_URL }}
+          SMOKE_ADMIN_PASSWORD: ${{ secrets.SMOKE_ADMIN_PASSWORD }}
+          SMOKE_CUSTOMER_PASSWORD: ${{ secrets.SMOKE_CUSTOMER_PASSWORD }}
+        run: node server/scripts/smoke-test.js
+      - name: Ghi kết quả
+        run: echo "Đã triển khai lên ${{ vars.RENDER_URL }}" >> "$GITHUB_STEP_SUMMARY"

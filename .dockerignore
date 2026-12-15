@@ -1,7 +1,8 @@
-# Chỉ client/ và server/ cần cho image
+# Chỉ client/, server/ và ảnh sản phẩm cần cho image
 *
 !client
 !server
+!image
 **/node_modules
 **/.env
 **/*.log

@@ -44,6 +44,9 @@ GitHub Actions tự chạy theo [.github/workflows/ci-cd.yml](.github/workflows/
 | Kiểm tra code & unit test | Mở pull request, push vào `main` | Cú pháp JS, đường dẫn import, schema Prisma, `npm test` (khi đã có) |
 | Chạy thử website trong Docker | Sau khi bước trên đạt | Dựng SQL Server + web + dữ liệu mẫu, gọi thử trang chủ, API, đăng nhập và phân quyền |
 | Đóng gói & phát hành | Chỉ trên `main`, khi hai bước trên đạt | Đẩy image lên `ghcr.io/himass2609/football` |
+| Triển khai lên Render | Sau khi đóng gói, nếu đã cấu hình | Render chạy đúng bản vừa đóng gói, đợi web lên bản mới rồi gọi thử trên Internet |
+
+Cách tạo database Azure SQL miễn phí, web trên Render và nối với CI/CD: [docs/deploy-render.md](docs/deploy-render.md).
 
 Tự kiểm tra trước khi push (trong thư mục `server`): `npm run check`; khi web đang chạy: `npm run smoke`.
 

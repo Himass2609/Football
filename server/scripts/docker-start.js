@@ -1,5 +1,5 @@
 // Khởi động trong Docker: cập nhật bảng → nạp dữ liệu mẫu nếu DB còn trống → chạy server
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 
@@ -26,6 +26,17 @@ async function isEmpty() {
 }
 
 run('Cập nhật cấu trúc database', ['node_modules/prisma/build/index.js', 'migrate', 'deploy']);
-if (await isEmpty()) run('Nạp dữ liệu mẫu', ['prisma/seed.js']);
+const needSeed = await isEmpty();
 
-await import('../src/server.js');
+// Trên cloud (SEED_IN_BACKGROUND=true): mở web trước rồi nạp dữ liệu chạy nền, vì máy yếu nạp mất vài phút
+// mà nền tảng sẽ báo lỗi nếu web chậm mở cổng. Còn lại: nạp xong mới mở web (CI chờ có dữ liệu rồi mới gọi thử).
+if (needSeed && process.env.SEED_IN_BACKGROUND === 'true') {
+  await import('../src/server.js');
+  console.info('[docker] Nạp dữ liệu mẫu chạy nền...');
+  spawn(process.execPath, ['prisma/seed.js'], { cwd: SERVER_DIR, stdio: 'inherit' }).on('exit', (code) =>
+    console.info(code === 0 ? '[docker] Nạp dữ liệu mẫu xong' : '[docker] Nạp dữ liệu mẫu thất bại'),
+  );
+} else {
+  if (needSeed) run('Nạp dữ liệu mẫu', ['prisma/seed.js']);
+  await import('../src/server.js');
+}
