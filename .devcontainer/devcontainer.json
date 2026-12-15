@@ -1,0 +1,22 @@
+// GitHub Codespaces: mở Codespace là website tự chạy bằng docker compose (web + SQL Server + dữ liệu mẫu).
+// Hướng dẫn: docs/deploy-codespaces.md
+{
+  "name": "JERSEY – website bán đồ bóng đá",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // SQL Server cần khoảng 2 GB RAM; máy 2 lõi của Codespaces có 8 GB
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Website JERSEY", "onAutoForward": "notify" },
+    "14333": { "label": "SQL Server", "onAutoForward": "ignore" }
+  },
+  // Mỗi lần Codespace khởi động (kể cả sau khi tạm dừng) đều dựng lại web
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "codespaces": { "openFiles": ["docs/deploy-codespaces.md"] }
+  }
+}

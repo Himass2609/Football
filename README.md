@@ -33,6 +33,12 @@ Mở http://localhost:3000. Lần đầu mất vài phút để tải image, t�
 - Xem database bằng SSMS: server `127.0.0.1,14333`, tài khoản `sa`, mật khẩu `Jersey2026Dev`.
 - Mật khẩu mặc định chỉ dùng trên máy cá nhân. Khi triển khai thật phải đặt `DB_PASSWORD` và `JWT_SECRET` trong `.env`.
 
+## Chạy công khai bằng GitHub Codespaces
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Himass2609/Football)
+
+Bấm nút trên (hoặc **Code → Codespaces → Create codespace on main**): website tự chạy trên máy ảo của GitHub và có địa chỉ `https://…-3000.app.github.dev` để gửi người khác. Hợp để demo; chi tiết và giới hạn ở [docs/deploy-codespaces.md](docs/deploy-codespaces.md).
+
 ## CI/CD
 
 [![CI/CD](https://github.com/Himass2609/Football/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Himass2609/Football/actions/workflows/ci-cd.yml)
