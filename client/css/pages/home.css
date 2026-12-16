@@ -288,6 +288,19 @@
 .team-card:hover .jersey-box svg {
   transform: scale(1.05);
 }
+.team-kit {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(11, 18, 32, .12));
+  transition: transform 400ms var(--ease);
+}
+
+.team-card:hover .team-kit {
+  transform: scale(1.05);
+}
 
 .team-crest {
   position: absolute;
