@@ -63,3 +63,10 @@ export const requirePermission = (...codes) => (req, _res, next) => {
   if (!codes.every((code) => req.user.permissions.includes(code))) throw ApiError.forbidden();
   next();
 };
+
+// Cho qua khi có ít nhất một trong các quyền (vd tải ảnh dùng chung cho sản phẩm, tin tức, khuyến mãi...)
+export const requireAnyPermission = (...codes) => (req, _res, next) => {
+  if (!req.user) throw ApiError.unauthorized();
+  if (!codes.some((code) => req.user.permissions.includes(code))) throw ApiError.forbidden();
+  next();
+};

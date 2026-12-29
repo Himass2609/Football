@@ -27,7 +27,7 @@ import {
   updateVariantSchema,
   variantParams,
 } from '../validators/product.validator.js';
-import { authenticate, requirePermission, requireRole } from '../middlewares/auth.js';
+import { authenticate, requireAnyPermission, requirePermission, requireRole } from '../middlewares/auth.js';
 import { uploadImage } from '../middlewares/upload.js';
 import { validate } from '../middlewares/validate.js';
 import { promotionService, voucherService } from '../services/marketing.service.js';
@@ -163,4 +163,10 @@ adminRouter.use('/reviews', reviews);
 // Cấu hình & upload
 adminRouter.get('/settings', requirePermission(P.SETTING_MANAGE), settingController.get);
 adminRouter.put('/settings', requirePermission(P.SETTING_MANAGE), validate({ body: updateSettingSchema }), settingController.update);
-adminRouter.post('/uploads', uploadImage.array('files', 10), uploadController.images);
+// Ảnh tải lên dùng cho sản phẩm, logo (dữ liệu nền), banner khuyến mãi, ảnh tin tức
+adminRouter.post(
+  '/uploads',
+  requireAnyPermission(P.PRODUCT_MANAGE, P.CATALOG_MANAGE, P.MARKETING_MANAGE, P.NEWS_MANAGE),
+  uploadImage.array('files', 10),
+  uploadController.images,
+);

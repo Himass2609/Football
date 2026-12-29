@@ -1,6 +1,6 @@
 // Phần dùng chung cho trang Khuyến mãi và Voucher
 import { escapeHtml, formatCurrency, formatDateTime } from '../ui.js';
-import { optionsFrom } from './crud.js';
+import { optionsFrom, optionsFromAll } from './crud.js';
 
 export function stateOf(item, now = Date.now()) {
   if (!item.isActive) return { key: 'inactive', html: '<span class="pill pill-gray">Tắt</span>' };
@@ -51,6 +51,7 @@ export function discountFields(scopes) {
     { name: 'scope', label: 'Phạm vi áp dụng', type: 'select', required: true, options: scopes.map((s) => ({ value: s, label: SCOPE_LABEL[s] })) },
     { name: 'categoryId', label: 'Danh mục áp dụng', type: 'select', numeric: true, required: true, options: optionsFrom('/admin/categories'), showIf: (v) => v.scope === 'CATEGORY' },
     { name: 'teamId', label: 'Đội bóng áp dụng', type: 'select', numeric: true, required: true, options: optionsFrom('/admin/teams'), showIf: (v) => v.scope === 'TEAM' },
+    { name: 'productId', label: 'Sản phẩm áp dụng', type: 'select', numeric: true, required: true, options: optionsFromAll('/admin/products'), showIf: (v) => v.scope === 'PRODUCT' },
     { name: 'startAt', label: 'Bắt đầu', type: 'datetime', required: true, default: new Date().toISOString() },
     { name: 'endAt', label: 'Kết thúc', type: 'datetime', required: true, default: nextWeek() },
   ];

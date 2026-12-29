@@ -49,6 +49,17 @@ export const optionsFrom = (endpoint, labelKey = 'name') => async () => {
   return data.map((item) => ({ value: item.id, label: item[labelKey] }));
 };
 
+/** Như optionsFrom nhưng lấy hết các trang (API giới hạn số dòng mỗi trang, vd sản phẩm) */
+export const optionsFromAll = (endpoint, labelKey = 'name') => async () => {
+  const items = [];
+  for (let page = 1; ; page += 1) {
+    const { data, meta } = await api.get(endpoint, { page, limit: 100 });
+    items.push(...data);
+    if (!meta || page >= meta.totalPages) break;
+  }
+  return items.map((item) => ({ value: item.id, label: item[labelKey] }));
+};
+
 async function fieldHtml(field) {
   const id = `f-${field.name}`;
   const req = field.required ? raw(' <span class="req">*</span>') : '';
@@ -261,7 +272,8 @@ export async function openFormDialog({ title, fields, initial = {}, mode = 'crea
  * @param {string} config.label             tên thực thể (thương hiệu...)
  * @param {Array<{label:string, render:(row)=>string, className?:string}>} config.columns
  * @param {Field[]} config.fields
- * @param {Array<{name:string,label:string,options:Array}>} [config.filters]
+ * @param {Array<{name:string,label:string,options?:Array,type?:'date',toQuery?:(value:string)=>string}>} [config.filters]
+ *        type 'date' hiện ô chọn ngày; toQuery đổi giá trị trước khi gửi API
  */
 export function createCrudPage(config) {
   const {
@@ -304,10 +316,14 @@ export function createCrudPage(config) {
           <input class="input" type="search" placeholder="${searchPlaceholder}" data-search>
         </label>
         ${filters.map((f) =>
-          raw(html`<select class="select" data-filter="${f.name}" aria-label="${f.label}">
-            <option value="">${f.label}</option>
-            ${f.options.map((o) => raw(html`<option value="${o.value}" ${String(o.value) === state.filters[f.name] ? raw('selected') : ''}>${o.label}</option>`))}
-          </select>`),
+          f.type === 'date'
+            ? raw(html`<label class="date-filter"><span>${f.label}</span>
+                <input class="input" type="date" data-filter="${f.name}" value="${state.filters[f.name] ?? ''}" aria-label="${f.label}">
+              </label>`)
+            : raw(html`<select class="select" data-filter="${f.name}" aria-label="${f.label}">
+                <option value="">${f.label}</option>
+                ${f.options.map((o) => raw(html`<option value="${o.value}" ${String(o.value) === state.filters[f.name] ? raw('selected') : ''}>${o.label}</option>`))}
+              </select>`),
         )}
         ${canCreate ? raw(html`<button class="btn btn-dark btn-sm ms-auto" type="button" data-create>${raw(icon('plus', 16))}${createLabel}</button>`) : ''}
       </div>
@@ -326,7 +342,13 @@ export function createCrudPage(config) {
   async function load() {
     tbody.innerHTML = Array.from({ length: 4 }, () => `<tr><td colspan="${colspan}"><div class="skeleton" style="height:20px"></div></td></tr>`).join('');
     try {
-      const { data, meta } = await api.get(endpoint, { page: state.page, limit, q: state.q, ...state.filters });
+      const query = Object.fromEntries(
+        Object.entries(state.filters).map(([name, value]) => {
+          const toQuery = filters.find((f) => f.name === name)?.toQuery;
+          return [name, value && toQuery ? toQuery(value) : value];
+        }),
+      );
+      const { data, meta } = await api.get(endpoint, { page: state.page, limit, q: state.q, ...query });
       state.rows = data;
       if (!data.length && state.page > 1) {
         state.page -= 1;
