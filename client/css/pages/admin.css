@@ -219,6 +219,19 @@ body.admin {
   min-height: 40px;
 }
 
+.toolbar .date-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+.toolbar .date-filter .input {
+  width: auto;
+  min-height: 40px;
+}
+
 .row-actions {
   display: inline-flex;
   gap: 2px;

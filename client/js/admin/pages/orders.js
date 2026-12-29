@@ -20,6 +20,9 @@ if (await mountAdmin({ active: 'orders', title: 'Đơn hàng' })) {
     filters: [
       { name: 'status', label: 'Tất cả trạng thái', options: Object.entries(ORDER_STATUS).map(([value, s]) => ({ value, label: s.label })) },
       { name: 'paymentMethod', label: 'Mọi hình thức thanh toán', options: [{ value: 'COD', label: 'COD' }, { value: 'ONLINE', label: 'Online' }] },
+      // Ngày đặt theo giờ trình duyệt: "Từ" tính từ 00:00, "Đến" tính hết 23:59:59 của ngày đó
+      { name: 'from', label: 'Từ ngày', type: 'date', toQuery: (d) => new Date(`${d}T00:00:00`).toISOString() },
+      { name: 'to', label: 'Đến ngày', type: 'date', toQuery: (d) => new Date(`${d}T23:59:59.999`).toISOString() },
     ],
     columns: [
       { label: 'Mã đơn', render: (o) => html`<a class="cell-main" href="${detailHref(o)}">${o.orderCode}</a><div class="cell-sub">${formatDateTime(o.createdAt)}</div>` },

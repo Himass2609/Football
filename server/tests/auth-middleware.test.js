@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { authenticate, optionalAuth, requirePermission, requireRole } from '../src/middlewares/auth.js';
+import { authenticate, optionalAuth, requireAnyPermission, requirePermission, requireRole } from '../src/middlewares/auth.js';
 import { accountRepository } from '../src/repositories/account.repository.js';
 import { signAccessToken, signPurposeToken } from '../src/utils/token.js';
 
@@ -144,5 +144,28 @@ describe('requirePermission', () => {
     const req = { user: { role: 'ADMIN', permissions: [] } };
 
     expect(() => requirePermission('setting.manage')(req, {}, vi.fn())).toThrow(expect.objectContaining({ status: 403 }));
+  });
+});
+
+describe('requireAnyPermission', () => {
+  it('có một trong các quyền là cho đi tiếp', () => {
+    const req = { user: { role: 'ADMIN', permissions: ['news.manage'] } };
+    const next = vi.fn();
+
+    requireAnyPermission('product.manage', 'news.manage')(req, {}, next);
+
+    expect(next).toHaveBeenCalledOnce();
+  });
+
+  it('chưa đăng nhập thì lỗi 401', () => {
+    expect(() => requireAnyPermission('news.manage')({}, {}, vi.fn())).toThrow(expect.objectContaining({ status: 401 }));
+  });
+
+  it('không có quyền nào trong danh sách thì lỗi 403', () => {
+    const req = { user: { role: 'ADMIN', permissions: ['order.manage'] } };
+    const next = vi.fn();
+
+    expect(() => requireAnyPermission('product.manage', 'news.manage')(req, {}, next)).toThrow(expect.objectContaining({ status: 403 }));
+    expect(next).not.toHaveBeenCalled();
   });
 });

@@ -5,7 +5,7 @@ import { mountAdmin } from '../shell.js';
 
 if (await mountAdmin({ active: 'promotions', title: 'Khuyến mãi' })) {
   $('[data-page-heading]').textContent = 'Chương trình khuyến mãi';
-  $('[data-page-desc]').textContent = 'Giảm giá tự động theo thời gian, áp dụng cho toàn shop, danh mục hoặc đội bóng.';
+  $('[data-page-desc]').textContent = 'Giảm giá tự động theo thời gian, áp dụng cho toàn shop, danh mục, đội bóng hoặc một sản phẩm.';
 
   createCrudPage({
     endpoint: '/admin/promotions',
@@ -24,7 +24,7 @@ if (await mountAdmin({ active: 'promotions', title: 'Khuyến mãi' })) {
     fields: [
       { name: 'name', label: 'Tên chương trình', required: true, maxlength: 150, span: true },
       { name: 'description', label: 'Mô tả', type: 'textarea', maxlength: 500, rows: 2, span: true },
-      ...discountFields(['ALL', 'CATEGORY', 'TEAM']),
+      ...discountFields(['ALL', 'CATEGORY', 'TEAM', 'PRODUCT']),
       { name: 'bannerUrl', label: 'Ảnh banner', type: 'image', span: true },
       { name: 'isActive', label: 'Kích hoạt chương trình', type: 'switch', default: true, span: true },
     ],

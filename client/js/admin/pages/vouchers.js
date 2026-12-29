@@ -29,7 +29,7 @@ if (await mountAdmin({ active: 'vouchers', title: 'Voucher' })) {
     fields: [
       { name: 'code', label: 'Mã voucher', required: true, maxlength: 30, placeholder: 'VD: SUMMER26', help: 'Chữ in hoa, số, gạch ngang, gạch dưới.' },
       { name: 'description', label: 'Mô tả', maxlength: 255 },
-      ...discountFields(['ALL', 'CATEGORY']),
+      ...discountFields(['ALL', 'CATEGORY', 'PRODUCT']),
       { name: 'maxDiscount', label: 'Giảm tối đa (₫)', type: 'number', help: 'Chỉ áp dụng cho giảm %. Để trống = không giới hạn.', showIf: (v) => v.discountType === 'PERCENT' },
       { name: 'minOrderValue', label: 'Giá trị đơn tối thiểu (₫)', type: 'number', default: 0 },
       { name: 'usageLimit', label: 'Tổng lượt sử dụng', type: 'number', min: 1, help: 'Để trống = không giới hạn.' },

@@ -102,6 +102,29 @@ describe('API quản trị: admin đủ quyền đi qua được lớp phân quy
   );
 });
 
+describe('API tải ảnh quản trị: cần ít nhất một quyền quản lý nội dung', () => {
+  it('ADMIN không có quyền sản phẩm / dữ liệu nền / khuyến mãi / tin tức thì bị chặn 403', async () => {
+    const contentPermissions = [P.PRODUCT_MANAGE, P.CATALOG_MANAGE, P.MARKETING_MANAGE, P.NEWS_MANAGE];
+    const limited = makeAccount(4, 'ADMIN', ALL_ADMIN_PERMISSIONS.filter((code) => !contentPermissions.includes(code)));
+    loginAs(limited);
+
+    const res = await request(app).post('/api/admin/uploads').set('Authorization', bearer(limited));
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('FORBIDDEN');
+  });
+
+  it('chỉ có quyền tin tức vẫn tải ảnh được (không gửi file thì dừng ở bước kiểm tra file)', async () => {
+    const newsEditor = makeAccount(5, 'ADMIN', [P.NEWS_MANAGE]);
+    loginAs(newsEditor);
+
+    const res = await request(app).post('/api/admin/uploads').set('Authorization', bearer(newsEditor));
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('NO_FILE');
+  });
+});
+
 describe('API khách hàng', () => {
   it('chưa đăng nhập thì không xem được giỏ hàng', async () => {
     const res = await request(app).get('/api/cart');
